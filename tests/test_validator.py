@@ -250,3 +250,36 @@ def test_repeat_markers_are_expanded_in_checks():
     check = {"path": "name", "equals_json": '"{{repeat:a:5}}"'}
     (test,), _ = validate(raw_test(checks=[check]))
     assert test["checks"] == [{"path": "name", "equals": "aaaaa"}]
+
+
+@pytest.mark.parametrize(
+    ("reference", "reason"),
+    [
+        ("{{r0.id}}", None),
+        ("{{r1.id}}", "names a response that does not exist yet"),
+        ("{{r0.data..id}}", "contains an invalid response path"),
+    ],
+)
+def test_metamorphic_response_reference_validation(reference, reason):
+    workflow = raw_test(
+        type="stateful_workflow",
+        steps=[
+            step(
+                checks=[
+                    {
+                        "path": "id",
+                        "equals_json": '"' + reference + '"',
+                    }
+                ]
+            )
+        ],
+    )
+
+    valid, excluded = validate(workflow)
+
+    if reason is None:
+        assert len(valid) == 1
+        assert excluded == []
+    else:
+        assert valid == []
+        assert reason in excluded[0]["reason"]

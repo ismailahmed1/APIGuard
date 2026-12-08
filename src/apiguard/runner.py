@@ -205,7 +205,7 @@ def _send_step(step, by_key, session, responses):
     if problem:
         return response, problem
     for check in step.get("checks", []):
-        problem = _check_problem(_json(response), check)
+        problem = _check_problem(_json(response), check, responses)
         if problem:
             return response, problem
     return response, None
@@ -259,17 +259,21 @@ def _values(document, path):
     return values
 
 
-def _check_problem(document, check):
+def _check_problem(document, check, responses=()):
     values = _values(document, check["path"])
     if not values:
         return f"response value at {check['path']} is missing"
+
+    expected = _resolve(check["equals"], responses)
+
     for value in values:
-        if value != check["equals"]:
+        if value != expected:
             shown = json.dumps(value)[:60]
             return (
                 f"response value at {check['path']} is {shown} "
-                f"(expected {json.dumps(check['equals'])[:60]})"
+                f"(expected {json.dumps(expected)[:60]})"
             )
+
     return None
 
 

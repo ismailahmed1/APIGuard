@@ -112,3 +112,44 @@ Run them with `python -m pytest suites/<app>/<suite-id>/pytest`. Set `APIGUARD_B
 - `stateful_workflow`: operations that need a token and change data.
 
 After the first request for each operation group, `apiguard generate` sends one more request for the applicable cells that still have no valid test. `suite.json` lists the cells that are still empty in `coverage_missing`.
+
+## Metamorphic testing
+
+APIGuard supports metamorphic testing through stateful workflows and dynamic response-value assertions. A response check can reference a value from an earlier response within the same workflow.
+
+For example:
+
+```json
+{"path": "data", "equals": "{{r0.data}}"}
+```
+
+This compares the current response data against the data returned by the first request. Response references are validated to prevent references to unavailable future responses.
+
+A dedicated NexStock metamorphic suite demonstrates four relations:
+
+- Create-then-read consistency.
+- Repeated GET consistency.
+- Delete-then-read returning HTTP 404.
+- Update-then-read consistency.
+
+All four manually authored tests passed using both the host runner and Docker/Pytest execution path without requiring an AI model.
+
+### Reproduction
+
+```bash
+apiguard run nexstock --suite metamorphic
+apiguard build nexstock --suite metamorphic
+apiguard run nexstock --suite metamorphic --docker
+```
+
+### Recorded results — December 8, 2026
+
+| Execution path | Passed | Failed | Errors | Duration |
+|---|---:|---:|---:|---:|
+| Host | 4 | 0 | 0 | 6.25 s |
+| Docker | 4 | 0 | 0 | 3.94 s |
+
+Host run: `20261208-210218`
+
+Docker run: `docker-20261208-210255`
+.

@@ -151,6 +151,12 @@ def _request(raw, test_type, by_key, roles, first, count=0):
 
     body = _body(raw["body_json"], operation, test_type)
     checks = _checks(raw.get("checks") or [])
+    for match in RESPONSE_REF.finditer(json.dumps(checks)):
+        if first or int(match.group(1)) >= count:
+            raise InvalidTest(f"{match.group(0)} names a response that does not exist yet")
+
+        if not CHECK_PATH.fullmatch(match.group(2)):
+            raise InvalidTest(f"{match.group(0)} contains an invalid response path")
 
     status = raw["expected_status"]
     if test_type == "authentication":

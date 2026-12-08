@@ -1,0 +1,188 @@
+[
+  {
+    "id": "metamorphic-create-read",
+    "type": "stateful_workflow",
+    "description": "Create a category then read it back by id",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Workflow Category",
+      "description": "wf"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Workflow Category"
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "manager",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data.name",
+            "equals": "Workflow Category"
+          },
+          {
+            "path": "data.description",
+            "equals": "wf"
+          },
+          {
+            "path": "data.name",
+            "equals": "{{r0.data.name}}"
+          },
+          {
+            "path": "data.id",
+            "equals": "{{r0.data.id}}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [],
+    "id": "metamorphic-repeated-get",
+    "type": "stateful_workflow",
+    "description": "Repeated GET returns unchanged category data",
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "4"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data",
+            "equals": "{{r0.data}}"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "metamorphic-delete-read",
+    "type": "stateful_workflow",
+    "description": "Create a category, delete it as admin, then reading it returns 404",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "To Be Deleted"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "To Be Deleted"
+      }
+    ],
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 404,
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": "metamorphic-update-read",
+    "type": "stateful_workflow",
+    "description": "Update category 4 name then read it back",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Office Supplies Renamed"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Office Supplies Renamed"
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "4"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data.id",
+            "equals": 4
+          },
+          {
+            "path": "data.name",
+            "equals": "Office Supplies Renamed"
+          },
+          {
+            "path": "data.name",
+            "equals": "{{r0.data.name}}"
+          }
+        ]
+      }
+    ]
+  }
+]

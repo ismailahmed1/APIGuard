@@ -1,0 +1,29 @@
+{
+  "suite_id": "metamorphic",
+  "app": "nexstock",
+  "created_at": "2026-12-08T20:59:51.526305+00:00",
+  "generation_method": "manual-metamorphic",
+  "model": null,
+  "tags": [
+    "Categories"
+  ],
+  "counts": {
+    "valid": 4,
+    "excluded": 0
+  },
+  "generation_seconds": 0,
+  "ai_usage": {
+    "calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost_usd": 0
+  },
+  "spec_sha256": "b4aacb45eeb4872f4d61c42ca0202df289d16b9f31f70375750a9a4d7f6d4199",
+  "pytest_build": {
+    "files_written": 1,
+    "tests_written": 4,
+    "files_collected": 1,
+    "tests_collected": 4,
+    "collect_exit_code": 0
+  }
+}
