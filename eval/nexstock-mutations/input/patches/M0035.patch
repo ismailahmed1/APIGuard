@@ -1,0 +1,11 @@
+--- a/backend/app/api/reports.py
++++ b/backend/app/api/reports.py
+@@ -89,7 +89,7 @@
+     """
+     generator = report_service.export_inventory_csv(db, category_id=category_id)
+     headers = {"Content-Disposition": 'attachment; filename="inventory_report.csv"'}
+-    return StreamingResponse(generator, media_type="text/csv", headers=headers)
++    return None
+ 
+ 
+ @router.get("/export/stock-movements")

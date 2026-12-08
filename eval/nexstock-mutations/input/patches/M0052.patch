@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/category_repository.py
++++ b/backend/app/repositories/category_repository.py
+@@ -17,7 +17,7 @@
+ 
+     def get_by_id(self, db: Session, category_id: int) -> Optional[Category]:
+         """Retrieves a single category by primary key ID."""
+-        return db.query(Category).filter(Category.id == category_id).first()
++        return db.query(Category).filter((not (Category.id == category_id))).first()
+ 
+     def get_by_name(self, db: Session, name: str) -> Optional[Category]:
+         """Retrieves a category by unique name (case-insensitive check)."""

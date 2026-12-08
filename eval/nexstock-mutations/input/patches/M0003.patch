@@ -1,0 +1,11 @@
+--- a/backend/app/api/auth.py
++++ b/backend/app/api/auth.py
+@@ -51,7 +51,7 @@
+     Protected: Requires valid JWT.
+     """
+     user = user_repository.get_by_id(db, current_user["id"])
+-    if not user:
++    if not (not user):
+         raise HTTPException(
+             status_code=status.HTTP_404_NOT_FOUND, detail="User profile not found"
+         )

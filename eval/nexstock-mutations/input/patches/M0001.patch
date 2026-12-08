@@ -1,0 +1,11 @@
+--- a/backend/app/api/auth.py
++++ b/backend/app/api/auth.py
+@@ -19,7 +19,7 @@
+     Verifies credentials and returns a JWT access token.
+     """
+     user = auth_service.authenticate_user(db, request.email, request.password)
+-    if not user:
++    if not (not user):
+         raise HTTPException(
+             status_code=status.HTTP_401_UNAUTHORIZED,
+             detail="Invalid email or password",

@@ -1,0 +1,8 @@
+--- a/backend/app/api/categories.py
++++ b/backend/app/api/categories.py
+@@ -89,4 +89,4 @@
+     Protected: Requires Admin role only.
+     """
+     category_service.delete_category(db, category_id)
+-    return success_response(message="Category deleted successfully")
++    return None

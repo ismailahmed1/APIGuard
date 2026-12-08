@@ -1,0 +1,8 @@
+--- a/backend/app/schemas/inventory.py
++++ b/backend/app/schemas/inventory.py
+@@ -47,4 +47,4 @@
+         self.is_low_stock = self.current_quantity <= self.minimum_quantity
+         return self
+ 
+-    model_config = ConfigDict(from_attributes=True)
++    model_config = ConfigDict(from_attributes=False)

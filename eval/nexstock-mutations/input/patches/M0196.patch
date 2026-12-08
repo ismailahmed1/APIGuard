@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -46,7 +46,7 @@
+     def clean_sku(cls, v: Optional[str]) -> Optional[str]:
+         """Standardizes SKU to uppercase if provided."""
+         if v is not None:
+-            return v.strip().upper()
++            return None
+         return v
+ 
+     @model_validator(mode="after")

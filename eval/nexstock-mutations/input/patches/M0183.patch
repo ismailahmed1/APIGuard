@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -20,7 +20,7 @@
+     @classmethod
+     def clean_sku(cls, v: str) -> str:
+         """Standardizes SKU to uppercase."""
+-        return v.strip().upper()
++        return None
+ 
+     @model_validator(mode="after")
+     def validate_quantities(self) -> "ProductCreate":

@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -29,7 +29,7 @@
+             raise ValueError(
+                 "maximum_quantity must be greater than or equal to minimum_quantity"
+             )
+-        return self
++        return None
+ 
+ 
+ class ProductUpdate(BaseModel):

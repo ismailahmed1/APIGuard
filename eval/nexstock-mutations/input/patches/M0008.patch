@@ -1,0 +1,14 @@
+--- a/backend/app/api/categories.py
++++ b/backend/app/api/categories.py
+@@ -72,10 +72,7 @@
+     Protected: Requires Admin or Manager role.
+     """
+     category = category_service.update_category(db, category_id, category_in)
+-    return success_response(
+-        data=CategoryOut.model_validate(category),
+-        message="Category updated successfully",
+-    )
++    return None
+ 
+ 
+ @router.delete("/{category_id}", response_model=dict)

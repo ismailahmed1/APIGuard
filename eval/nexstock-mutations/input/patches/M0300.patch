@@ -1,0 +1,11 @@
+--- a/backend/app/services/dashboard_service.py
++++ b/backend/app/services/dashboard_service.py
+@@ -32,7 +32,7 @@
+         and fills in gaps with zero quantities.
+         """
+         today = date.today()
+-        start_date = today - timedelta(days=days - 1)
++        start_date = today - timedelta(days=days - 2)
+ 
+         # Initialize trend map with 0s for all dates in the range
+         trend_map: Dict[str, Dict[str, int]] = {}

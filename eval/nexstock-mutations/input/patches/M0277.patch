@@ -1,0 +1,11 @@
+--- a/backend/app/services/category_service.py
++++ b/backend/app/services/category_service.py
+@@ -73,7 +73,7 @@
+         # Since Products are implemented in Module 3, this is stubbed for now.
+         has_associated_products = False  # Stubbed placeholder
+ 
+-        if has_associated_products:
++        if not (has_associated_products):
+             raise ValidationException(
+                 "Cannot delete category that contains associated products"
+             )

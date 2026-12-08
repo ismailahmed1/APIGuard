@@ -1,0 +1,10 @@
+--- a/backend/app/api/dashboard.py
++++ b/backend/app/api/dashboard.py
+@@ -77,6 +77,4 @@
+     """
+     activity = dashboard_service.get_recent_activity(db, limit=limit)
+     serialized_data = [RecentMovement.model_validate(item) for item in activity]
+-    return success_response(
+-        data=serialized_data, message="Recent activity retrieved successfully"
+-    )
++    return None

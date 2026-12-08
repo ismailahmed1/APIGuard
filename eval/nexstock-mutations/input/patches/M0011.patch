@@ -1,0 +1,13 @@
+--- a/backend/app/api/dashboard.py
++++ b/backend/app/api/dashboard.py
+@@ -44,9 +44,7 @@
+     """
+     trend = dashboard_service.get_inventory_trend(db, days=days)
+     serialized_data = [InventoryTrendPoint.model_validate(p) for p in trend]
+-    return success_response(
+-        data=serialized_data, message="Inventory trend retrieved successfully"
+-    )
++    return None
+ 
+ 
+ @router.get("/low-stock", response_model=dict)

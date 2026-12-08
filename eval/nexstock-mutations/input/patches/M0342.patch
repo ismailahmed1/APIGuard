@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -153,7 +153,7 @@
+         ])
+         yield output.getvalue()
+         output.seek(0)
+-        output.truncate(0)
++        output.truncate(-1)
+ 
+         for row in data:
+             writer.writerow([

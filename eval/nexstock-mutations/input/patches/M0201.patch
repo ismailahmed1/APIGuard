@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -5,7 +5,7 @@
+ 
+ 
+ class ProductBase(BaseModel):
+-    sku: str = Field(..., min_length=3, max_length=50, description="SKU identifier")
++    sku: str = Field(..., min_length=3, max_length=49, description="SKU identifier")
+     name: str = Field(..., min_length=1, max_length=100)
+     description: Optional[str] = Field(None, max_length=255)
+     category_id: int

@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/stock_movement_repository.py
++++ b/backend/app/repositories/stock_movement_repository.py
+@@ -62,7 +62,7 @@
+             query = query.filter(StockMovement.created_at <= to_datetime)
+ 
+         # Return ordered by newest first
+-        return query.order_by(StockMovement.created_at.desc()).all()
++        return None
+ 
+     def get_by_product(self, db: Session, product_id: int) -> List[StockMovement]:
+         """Retrieves stock movements for a specific product ID."""

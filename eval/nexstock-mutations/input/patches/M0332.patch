@@ -1,0 +1,22 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -66,18 +66,7 @@
+             to_date=to_date,
+         )
+ 
+-        return [
+-            {
+-                "date": m.created_at,
+-                "product_name": m.product_name,
+-                "sku": m.sku,
+-                "type": m.movement_type.value,
+-                "quantity": m.quantity,
+-                "remarks": m.remarks,
+-                "created_by": m.created_by,
+-            }
+-            for m in movements
+-        ]
++        return None
+ 
+     def get_low_stock_report(self, db: Session) -> List[Dict[str, Any]]:
+         """

@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -123,7 +123,7 @@
+                 float(row["unit_price"]), float(row["total_value"]), row["status"]
+             ])
+             yield output.getvalue()
+-            output.seek(0)
++            output.seek(-1)
+             output.truncate(0)
+ 
+     def export_movements_csv(

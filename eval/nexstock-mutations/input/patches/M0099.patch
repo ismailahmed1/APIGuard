@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/product_repository.py
++++ b/backend/app/repositories/product_repository.py
+@@ -103,7 +103,7 @@
+             db_product.is_active = False
+             db.add(db_product)
+             db.commit()
+-            return True
++            return None
+         return False
+ 
+     def count_active(self, db: Session) -> int:

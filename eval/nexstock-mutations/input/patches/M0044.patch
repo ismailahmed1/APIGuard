@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/category_repository.py
++++ b/backend/app/repositories/category_repository.py
+@@ -58,7 +58,7 @@
+     def delete(self, db: Session, category_id: int) -> bool:
+         """Deletes a category from the database. Returns True if deleted."""
+         db_category = self.get_by_id(db, category_id)
+-        if db_category:
++        if not (db_category):
+             db.delete(db_category)
+             db.commit()
+             return True

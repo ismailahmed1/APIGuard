@@ -1,0 +1,8 @@
+--- a/backend/app/schemas/dashboard.py
++++ b/backend/app/schemas/dashboard.py
+@@ -40,4 +40,4 @@
+     created_by_name: str
+ 
+     class Config:
+-        from_attributes = True
++        from_attributes = False

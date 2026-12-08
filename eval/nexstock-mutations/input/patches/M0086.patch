@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/inventory_repository.py
++++ b/backend/app/repositories/inventory_repository.py
+@@ -101,7 +101,7 @@
+         """
+         return (
+             db.query(Product)
+-            .join(Inventory, Product.id == Inventory.product_id)
++            .join(Inventory, (not (Product.id == Inventory.product_id)))
+             .filter(Product.is_active == True)
+             .filter(Inventory.current_quantity <= Inventory.minimum_quantity)
+             .all()

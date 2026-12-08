@@ -1,0 +1,18 @@
+--- a/backend/app/services/dashboard_service.py
++++ b/backend/app/services/dashboard_service.py
+@@ -52,14 +52,7 @@
+                     trend_map[m_date_str]["stock_out"] += m.quantity
+ 
+         # Format output list sorted chronologically
+-        return [
+-            {
+-                "date": date_str,
+-                "stock_in": vals["stock_in"],
+-                "stock_out": vals["stock_out"],
+-            }
+-            for date_str, vals in sorted(trend_map.items())
+-        ]
++        return None
+ 
+     def get_low_stock_alerts(self, db: Session) -> List[Dict[str, Any]]:
+         """

@@ -1,0 +1,14 @@
+--- a/backend/app/api/categories.py
++++ b/backend/app/api/categories.py
+@@ -54,10 +54,7 @@
+     Protected: Requires Admin or Manager role.
+     """
+     category = category_service.create_category(db, category_in)
+-    return success_response(
+-        data=CategoryOut.model_validate(category),
+-        message="Category created successfully",
+-    )
++    return None
+ 
+ 
+ @router.put("/{category_id}", response_model=dict)

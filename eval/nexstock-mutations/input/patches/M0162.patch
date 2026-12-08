@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/dashboard.py
++++ b/backend/app/schemas/dashboard.py
+@@ -18,7 +18,7 @@
+     stock_out: int
+ 
+     class Config:
+-        from_attributes = True
++        from_attributes = False
+ 
+ 
+ class LowStockItem(BaseModel):

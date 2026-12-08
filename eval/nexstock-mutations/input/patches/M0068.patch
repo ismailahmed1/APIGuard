@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/inventory_repository.py
++++ b/backend/app/repositories/inventory_repository.py
+@@ -63,7 +63,7 @@
+         """
+         if minimum_quantity is not None:
+             db_inventory.minimum_quantity = minimum_quantity
+-        if maximum_quantity is not None:
++        if (not (maximum_quantity is not None)):
+             db_inventory.maximum_quantity = maximum_quantity
+ 
+         db.add(db_inventory)

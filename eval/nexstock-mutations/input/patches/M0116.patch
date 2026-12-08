@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/stock_movement_repository.py
++++ b/backend/app/repositories/stock_movement_repository.py
+@@ -47,7 +47,7 @@
+         """
+         query = db.query(StockMovement).options(joinedload(StockMovement.product))
+ 
+-        if product_id is not None:
++        if not (product_id is not None):
+             query = query.filter(StockMovement.product_id == product_id)
+ 
+         if movement_type is not None:

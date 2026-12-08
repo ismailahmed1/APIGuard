@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/report.py
++++ b/backend/app/schemas/report.py
+@@ -17,7 +17,7 @@
+     status: str
+ 
+     class Config:
+-        from_attributes = True
++        from_attributes = False
+ 
+ 
+ class StockMovementReportItem(BaseModel):

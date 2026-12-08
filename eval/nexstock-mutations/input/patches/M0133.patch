@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/stock_movement_repository.py
++++ b/backend/app/repositories/stock_movement_repository.py
+@@ -69,7 +69,7 @@
+         return (
+             db.query(StockMovement)
+             .options(joinedload(StockMovement.product))
+-            .filter(StockMovement.product_id == product_id)
++            .filter((not (StockMovement.product_id == product_id)))
+             .order_by(StockMovement.created_at.desc())
+             .all()
+         )

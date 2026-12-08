@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -177,7 +177,7 @@
+             "Category", "Current Qty", "Min Qty", "Shortage Amount"
+         ])
+         yield output.getvalue()
+-        output.seek(0)
++        output.seek(1)
+         output.truncate(0)
+ 
+         for row in data:

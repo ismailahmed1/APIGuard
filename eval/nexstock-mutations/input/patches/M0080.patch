@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/inventory_repository.py
++++ b/backend/app/repositories/inventory_repository.py
+@@ -77,7 +77,7 @@
+         """
+         result = (
+             db.query(func.sum(Inventory.current_quantity))
+-            .join(Product, Product.id == Inventory.product_id)
++            .join(Product, (not (Product.id == Inventory.product_id)))
+             .filter(Product.is_active == True)
+             .scalar()
+         )

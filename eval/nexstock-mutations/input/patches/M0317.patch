@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -71,7 +71,7 @@
+             category_service.get_category_by_id(db, product_in.category_id)
+ 
+         # Validate unique SKU if changed
+-        if product_in.sku and product_in.sku.upper() != db_product.sku:
++        if not (product_in.sku and product_in.sku.upper() != db_product.sku):
+             if product_repository.exists_by_sku(db, product_in.sku):
+                 raise DuplicateException(
+                     f"Product with SKU '{product_in.sku}' already exists"

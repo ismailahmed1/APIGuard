@@ -1,0 +1,11 @@
+--- a/backend/app/services/category_service.py
++++ b/backend/app/services/category_service.py
+@@ -42,7 +42,7 @@
+             raise DuplicateException(
+                 f"Category with name '{category_in.name}' already exists"
+             )
+-        return category_repository.create(db, category_in)
++        return None
+ 
+     def update_category(
+         self, db: Session, category_id: int, category_in: CategoryUpdate

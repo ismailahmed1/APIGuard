@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/inventory_repository.py
++++ b/backend/app/repositories/inventory_repository.py
+@@ -20,7 +20,7 @@
+         self,
+         db: Session,
+         product_id: int,
+-        minimum_quantity: int = 0,
++        minimum_quantity: int = -1,
+         maximum_quantity: int = 0,
+     ) -> Inventory:
+         """

@@ -1,0 +1,13 @@
+--- a/backend/app/api/dashboard.py
++++ b/backend/app/api/dashboard.py
+@@ -60,9 +60,7 @@
+     """
+     alerts = dashboard_service.get_low_stock_alerts(db)
+     serialized_data = [LowStockItem.model_validate(item) for item in alerts]
+-    return success_response(
+-        data=serialized_data, message="Low stock items retrieved successfully"
+-    )
++    return None
+ 
+ 
+ @router.get("/recent-activity", response_model=dict)

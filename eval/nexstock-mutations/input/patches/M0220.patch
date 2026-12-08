@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -33,7 +33,7 @@
+ 
+ 
+ class ProductUpdate(BaseModel):
+-    sku: Optional[str] = Field(None, min_length=3, max_length=50)
++    sku: Optional[str] = Field(None, min_length=4, max_length=50)
+     name: Optional[str] = Field(None, min_length=1, max_length=100)
+     description: Optional[str] = Field(None, max_length=255)
+     category_id: Optional[int] = None

@@ -1,0 +1,11 @@
+--- a/backend/app/services/category_service.py
++++ b/backend/app/services/category_service.py
+@@ -55,7 +55,7 @@
+ 
+         # Check if name is changing and collides with another existing name
+         if category_in.name and category_in.name.lower() != db_category.name.lower():
+-            if category_repository.exists_by_name(db, category_in.name):
++            if not (category_repository.exists_by_name(db, category_in.name)):
+                 raise DuplicateException(
+                     f"Category with name '{category_in.name}' already exists"
+                 )

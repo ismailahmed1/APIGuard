@@ -1,0 +1,13 @@
+--- a/backend/app/api/reports.py
++++ b/backend/app/api/reports.py
+@@ -29,9 +29,7 @@
+     """
+     items = report_service.get_inventory_report(db, category_id=category_id)
+     serialized_data = [InventoryReportItem.model_validate(item) for item in items]
+-    return success_response(
+-        data=serialized_data, message="Inventory report compiled successfully"
+-    )
++    return None
+ 
+ 
+ @router.get("/stock-movements", response_model=dict)

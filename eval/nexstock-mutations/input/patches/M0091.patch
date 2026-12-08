@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/product_repository.py
++++ b/backend/app/repositories/product_repository.py
+@@ -52,7 +52,7 @@
+ 
+     def exists_by_sku(self, db: Session, sku: str) -> bool:
+         """Checks if a product with the same SKU already exists."""
+-        return self.get_by_sku(db, sku) is not None
++        return None
+ 
+     def create(self, db: Session, product_in: ProductCreate) -> Product:
+         """

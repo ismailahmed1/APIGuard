@@ -1,0 +1,11 @@
+--- a/backend/app/services/inventory_service.py
++++ b/backend/app/services/inventory_service.py
+@@ -36,7 +36,7 @@
+             }
+             inventory_items.append(item)
+ 
+-        return inventory_items
++        return None
+ 
+     def get_inventory_detail(self, db: Session, product_id: int) -> Dict[str, Any]:
+         """

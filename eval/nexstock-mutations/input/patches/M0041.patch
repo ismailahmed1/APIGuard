@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/category_repository.py
++++ b/backend/app/repositories/category_repository.py
+@@ -29,7 +29,7 @@
+ 
+     def exists_by_name(self, db: Session, name: str) -> bool:
+         """Checks if a category with the same name already exists (case-insensitive)."""
+-        return self.get_by_name(db, name) is not None
++        return None
+ 
+     def create(self, db: Session, category_in: CategoryCreate) -> Category:
+         """Inserts a new category into the database."""

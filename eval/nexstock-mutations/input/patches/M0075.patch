@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/inventory_repository.py
++++ b/backend/app/repositories/inventory_repository.py
+@@ -14,7 +14,7 @@
+ 
+     def get_by_product(self, db: Session, product_id: int) -> Optional[Inventory]:
+         """Retrieves an inventory record for a specific product."""
+-        return db.query(Inventory).filter(Inventory.product_id == product_id).first()
++        return db.query(Inventory).filter((not (Inventory.product_id == product_id))).first()
+ 
+     def create(
+         self,

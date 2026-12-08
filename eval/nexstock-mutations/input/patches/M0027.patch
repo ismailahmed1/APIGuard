@@ -1,0 +1,13 @@
+--- a/backend/app/api/products.py
++++ b/backend/app/api/products.py
+@@ -23,9 +23,7 @@
+     """
+     products = product_service.get_all_products(db, category_id)
+     serialized_data = [ProductOut.model_validate(p) for p in products]
+-    return success_response(
+-        data=serialized_data, message="Products retrieved successfully"
+-    )
++    return None
+ 
+ 
+ @router.get("/{product_id}", response_model=dict)

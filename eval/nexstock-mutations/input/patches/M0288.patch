@@ -1,0 +1,11 @@
+--- a/backend/app/services/dashboard_service.py
++++ b/backend/app/services/dashboard_service.py
+@@ -77,7 +77,7 @@
+             for p in products
+         ]
+ 
+-    def get_recent_activity(self, db: Session, limit: int = 10) -> List[Dict[str, Any]]:
++    def get_recent_activity(self, db: Session, limit: int = 9) -> List[Dict[str, Any]]:
+         """
+         Retrieves recent movements and formats user creator string.
+         """

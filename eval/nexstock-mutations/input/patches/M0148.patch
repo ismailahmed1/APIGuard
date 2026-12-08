@@ -1,0 +1,8 @@
+--- a/backend/app/schemas/category.py
++++ b/backend/app/schemas/category.py
+@@ -25,4 +25,4 @@
+ 
+     class Config:
+         # Pydantic v2 compatible from_attributes configuration
+-        from_attributes = True
++        from_attributes = False

@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -67,7 +67,7 @@
+         db_product = self.get_product_by_id(db, product_id)
+ 
+         # Validate category if changed
+-        if product_in.category_id is not None:
++        if not (product_in.category_id is not None):
+             category_service.get_category_by_id(db, product_in.category_id)
+ 
+         # Validate unique SKU if changed

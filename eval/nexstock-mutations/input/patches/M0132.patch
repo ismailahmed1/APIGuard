@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/stock_movement_repository.py
++++ b/backend/app/repositories/stock_movement_repository.py
+@@ -59,7 +59,7 @@
+ 
+         if to_date is not None:
+             to_datetime = datetime.combine(to_date, time.max)
+-            query = query.filter(StockMovement.created_at <= to_datetime)
++            query = query.filter((not (StockMovement.created_at <= to_datetime)))
+ 
+         # Return ordered by newest first
+         return query.order_by(StockMovement.created_at.desc()).all()

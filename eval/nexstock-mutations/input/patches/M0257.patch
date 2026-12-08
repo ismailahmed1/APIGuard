@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/user.py
++++ b/backend/app/schemas/user.py
+@@ -13,7 +13,7 @@
+ 
+ 
+ class UserUpdate(BaseModel):
+-    name: Optional[str] = Field(None, min_length=2)
++    name: Optional[str] = Field(None, min_length=3)
+     email: Optional[EmailStr] = None
+     is_active: Optional[bool] = None
+ 

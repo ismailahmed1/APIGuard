@@ -1,0 +1,14 @@
+--- a/backend/app/api/inventory.py
++++ b/backend/app/api/inventory.py
+@@ -72,10 +72,7 @@
+     Protected: Requires valid JWT.
+     """
+     item = inventory_service.get_inventory_detail(db, product_id)
+-    return success_response(
+-        data=InventoryOut.model_validate(item),
+-        message="Product inventory retrieved successfully",
+-    )
++    return None
+ 
+ 
+ @router.post("/stock-in", response_model=dict, status_code=status.HTTP_200_OK)

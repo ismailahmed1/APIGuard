@@ -1,0 +1,15 @@
+--- a/backend/app/repositories/inventory_repository.py
++++ b/backend/app/repositories/inventory_repository.py
+@@ -88,11 +88,7 @@
+         Counts active products where current stock is at or below the minimum limit.
+         """
+         return (
+-            db.query(Inventory)
+-            .join(Product, Product.id == Inventory.product_id)
+-            .filter(Product.is_active == True)
+-            .filter(Inventory.current_quantity <= Inventory.minimum_quantity)
+-            .count()
++            None
+         )
+ 
+     def get_low_stock_items(self, db: Session) -> List[Product]:

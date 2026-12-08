@@ -1,0 +1,20 @@
+--- a/backend/app/services/dashboard_service.py
++++ b/backend/app/services/dashboard_service.py
+@@ -66,16 +66,7 @@
+         Retrieves all active product records currently below safety stock limits.
+         """
+         products = inventory_repository.get_low_stock_items(db)
+-        return [
+-            {
+-                "product_id": p.id,
+-                "product_name": p.name,
+-                "sku": p.sku,
+-                "current_quantity": p.current_quantity,
+-                "minimum_quantity": p.minimum_quantity,
+-            }
+-            for p in products
+-        ]
++        return None
+ 
+     def get_recent_activity(self, db: Session, limit: int = 10) -> List[Dict[str, Any]]:
+         """

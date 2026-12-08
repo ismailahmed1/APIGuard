@@ -1,0 +1,8 @@
+--- a/backend/app/api/reports.py
++++ b/backend/app/api/reports.py
+@@ -129,4 +129,4 @@
+     """
+     generator = report_service.export_low_stock_csv(db)
+     headers = {"Content-Disposition": 'attachment; filename="low_stock_report.csv"'}
+-    return StreamingResponse(generator, media_type="text/csv", headers=headers)
++    return None

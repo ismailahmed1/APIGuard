@@ -1,0 +1,13 @@
+--- a/backend/app/repositories/category_repository.py
++++ b/backend/app/repositories/category_repository.py
+@@ -22,9 +22,7 @@
+     def get_by_name(self, db: Session, name: str) -> Optional[Category]:
+         """Retrieves a category by unique name (case-insensitive check)."""
+         return (
+-            db.query(Category)
+-            .filter(Category.name.ilike(name))
+-            .first()
++            None
+         )
+ 
+     def exists_by_name(self, db: Session, name: str) -> bool:

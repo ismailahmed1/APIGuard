@@ -1,0 +1,8 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -74,4 +74,4 @@
+ 
+     class Config:
+         # Pydantic v2 configuration
+-        from_attributes = True
++        from_attributes = False

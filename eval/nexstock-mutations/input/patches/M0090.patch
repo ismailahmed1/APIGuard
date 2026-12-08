@@ -1,0 +1,13 @@
+--- a/backend/app/repositories/product_repository.py
++++ b/backend/app/repositories/product_repository.py
+@@ -45,9 +45,7 @@
+         Used for validation checking.
+         """
+         return (
+-            db.query(Product)
+-            .filter(Product.sku.ilike(sku))
+-            .first()
++            None
+         )
+ 
+     def exists_by_sku(self, db: Session, sku: str) -> bool:

@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -98,7 +98,7 @@
+             )
+ 
+             # Enforce range logic
+-            if new_max < new_min:
++            if (not (new_max < new_min)):
+                 raise ValidationException(
+                     "maximum_quantity cannot be less than minimum_quantity"
+                 )

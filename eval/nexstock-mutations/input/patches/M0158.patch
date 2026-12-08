@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/category.py
++++ b/backend/app/schemas/category.py
+@@ -13,7 +13,7 @@
+ 
+ 
+ class CategoryUpdate(BaseModel):
+-    name: Optional[str] = Field(None, min_length=1, max_length=100)
++    name: Optional[str] = Field(None, min_length=1, max_length=101)
+     description: Optional[str] = Field(None, max_length=255)
+ 
+ 

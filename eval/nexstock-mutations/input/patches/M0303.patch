@@ -1,0 +1,11 @@
+--- a/backend/app/services/inventory_service.py
++++ b/backend/app/services/inventory_service.py
+@@ -79,7 +79,7 @@
+             created_by=created_by,
+             remarks=request.remarks,
+         )
+-        return movement
++        return None
+ 
+     def stock_out(
+         self, db: Session, request: StockOutRequest, created_by: int

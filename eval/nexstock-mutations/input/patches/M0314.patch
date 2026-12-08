@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -37,7 +37,7 @@
+         Enforces SKU uniqueness and category validation.
+         """
+         # Validate unique SKU
+-        if product_repository.exists_by_sku(db, product_in.sku):
++        if not (product_repository.exists_by_sku(db, product_in.sku)):
+             raise DuplicateException(
+                 f"Product with SKU '{product_in.sku}' already exists"
+             )

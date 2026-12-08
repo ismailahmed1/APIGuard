@@ -1,0 +1,8 @@
+--- a/backend/app/schemas/auth.py
++++ b/backend/app/schemas/auth.py
+@@ -14,4 +14,4 @@
+     token_type: str = "bearer"
+     user: UserOut
+ 
+-    model_config = ConfigDict(from_attributes=True)
++    model_config = ConfigDict(from_attributes=False)

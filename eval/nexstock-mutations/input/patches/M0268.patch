@@ -1,0 +1,11 @@
+--- a/backend/app/services/auth_service.py
++++ b/backend/app/services/auth_service.py
+@@ -52,7 +52,7 @@
+         db.commit()
+ 
+     # 2. Seed Default Admin User
+-    admin_user = db.query(User).filter(User.email == "admin@nexstock.com").first()
++    admin_user = db.query(User).filter((not (User.email == "admin@nexstock.com"))).first()
+     if not admin_user:
+         hashed_pwd = get_password_hash("admin123")
+         admin_user = User(

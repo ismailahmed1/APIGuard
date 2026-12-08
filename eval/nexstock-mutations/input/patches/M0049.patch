@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/category_repository.py
++++ b/backend/app/repositories/category_repository.py
+@@ -62,7 +62,7 @@
+             db.delete(db_category)
+             db.commit()
+             return True
+-        return False
++        return True
+ 
+     def count(self, db: Session) -> int:
+         """Counts the total number of categories."""

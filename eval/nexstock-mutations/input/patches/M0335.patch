@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -29,7 +29,7 @@
+             qty = p.current_quantity
+             price = p.unit_price
+             val = qty * price
+-            is_low = qty <= p.minimum_quantity
++            is_low = (not (qty <= p.minimum_quantity))
+ 
+             report.append({
+                 "product_id": p.id,

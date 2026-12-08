@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -88,7 +88,7 @@
+             db_inventory = db_product.inventory
+             new_min = (
+                 product_in.minimum_quantity
+-                if product_in.minimum_quantity is not None
++                if (not (product_in.minimum_quantity is not None))
+                 else db_inventory.minimum_quantity
+             )
+             new_max = (

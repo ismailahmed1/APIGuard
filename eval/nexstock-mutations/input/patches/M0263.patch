@@ -1,0 +1,11 @@
+--- a/backend/app/services/auth_service.py
++++ b/backend/app/services/auth_service.py
+@@ -20,7 +20,7 @@
+         Returns the User object on success, otherwise None.
+         """
+         user = user_repository.get_by_email(db, email)
+-        if not user:
++        if not (not user):
+             return None
+ 
+         if not verify_password(password, user.password_hash):

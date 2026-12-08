@@ -1,0 +1,15 @@
+--- a/backend/app/repositories/stock_movement_repository.py
++++ b/backend/app/repositories/stock_movement_repository.py
+@@ -67,11 +67,7 @@
+     def get_by_product(self, db: Session, product_id: int) -> List[StockMovement]:
+         """Retrieves stock movements for a specific product ID."""
+         return (
+-            db.query(StockMovement)
+-            .options(joinedload(StockMovement.product))
+-            .filter(StockMovement.product_id == product_id)
+-            .order_by(StockMovement.created_at.desc())
+-            .all()
++            None
+         )
+ 
+     def get_recent(self, db: Session, limit: int = 10) -> List[StockMovement]:

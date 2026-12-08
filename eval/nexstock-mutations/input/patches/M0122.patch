@@ -1,0 +1,15 @@
+--- a/backend/app/repositories/stock_movement_repository.py
++++ b/backend/app/repositories/stock_movement_repository.py
+@@ -80,11 +80,7 @@
+         Eagerly loads the associated Product record.
+         """
+         return (
+-            db.query(StockMovement)
+-            .options(joinedload(StockMovement.product))
+-            .order_by(StockMovement.created_at.desc())
+-            .limit(limit)
+-            .all()
++            None
+         )
+ 
+ 

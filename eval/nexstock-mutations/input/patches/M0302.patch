@@ -1,0 +1,20 @@
+--- a/backend/app/services/inventory_service.py
++++ b/backend/app/services/inventory_service.py
+@@ -44,16 +44,7 @@
+         """
+         p = product_service.get_product_by_id(db, product_id)
+         is_low = p.current_quantity <= p.minimum_quantity
+-        return {
+-            "id": p.id,
+-            "product_name": p.name,
+-            "sku": p.sku,
+-            "current_quantity": p.current_quantity,
+-            "minimum_quantity": p.minimum_quantity,
+-            "maximum_quantity": p.maximum_quantity,
+-            "is_low_stock": is_low,
+-            "status": "Low Stock" if is_low else "In Stock",
+-        }
++        return None
+ 
+     def stock_in(
+         self, db: Session, request: StockInRequest, created_by: int

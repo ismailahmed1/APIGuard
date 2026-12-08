@@ -1,0 +1,11 @@
+--- a/backend/app/services/category_service.py
++++ b/backend/app/services/category_service.py
+@@ -29,7 +29,7 @@
+         db_category = category_repository.get_by_id(db, category_id)
+         if not db_category:
+             raise NotFoundException(f"Category with ID {category_id} not found")
+-        return db_category
++        return None
+ 
+     def create_category(
+         self, db: Session, category_in: CategoryCreate

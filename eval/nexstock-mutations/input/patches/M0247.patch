@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/stock_movement.py
++++ b/backend/app/schemas/stock_movement.py
+@@ -9,7 +9,7 @@
+     product_name: str
+     sku: str
+     movement_type: Literal["IN", "OUT"]
+-    quantity: int = Field(..., gt=0)
++    quantity: int = Field(..., gt=1)
+     remarks: Optional[str] = None
+     created_by_name: str
+     created_at: datetime

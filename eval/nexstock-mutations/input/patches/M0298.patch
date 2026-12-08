@@ -1,0 +1,11 @@
+--- a/backend/app/services/dashboard_service.py
++++ b/backend/app/services/dashboard_service.py
+@@ -48,7 +48,7 @@
+             if m_date_str in trend_map:
+                 if m.movement_type == MovementType.IN:
+                     trend_map[m_date_str]["stock_in"] += m.quantity
+-                elif m.movement_type == MovementType.OUT:
++                elif (not (m.movement_type == MovementType.OUT)):
+                     trend_map[m_date_str]["stock_out"] += m.quantity
+ 
+         # Format output list sorted chronologically

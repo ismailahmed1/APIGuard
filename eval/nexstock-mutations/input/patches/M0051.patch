@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/category_repository.py
++++ b/backend/app/repositories/category_repository.py
+@@ -46,7 +46,7 @@
+         self, db: Session, db_category: Category, category_in: CategoryUpdate
+     ) -> Category:
+         """Updates attributes of an existing category."""
+-        update_data = category_in.model_dump(exclude_unset=True)
++        update_data = category_in.model_dump(exclude_unset=False)
+         for field, value in update_data.items():
+             setattr(db_category, field, value)
+         

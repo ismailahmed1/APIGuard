@@ -1,0 +1,13 @@
+--- a/backend/app/api/categories.py
++++ b/backend/app/api/categories.py
+@@ -21,9 +21,7 @@
+     """
+     categories = category_service.get_all_categories(db)
+     serialized_data = [CategoryOut.model_validate(c) for c in categories]
+-    return success_response(
+-        data=serialized_data, message="Categories retrieved successfully"
+-    )
++    return None
+ 
+ 
+ @router.get("/{category_id}", response_model=dict)

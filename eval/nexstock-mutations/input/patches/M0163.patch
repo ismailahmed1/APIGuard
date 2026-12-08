@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/dashboard.py
++++ b/backend/app/schemas/dashboard.py
+@@ -29,7 +29,7 @@
+     minimum_quantity: int
+ 
+     class Config:
+-        from_attributes = True
++        from_attributes = False
+ 
+ 
+ class RecentMovement(BaseModel):

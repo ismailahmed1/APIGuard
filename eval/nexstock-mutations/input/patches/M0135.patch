@@ -1,0 +1,14 @@
+--- a/backend/app/repositories/user_repository.py
++++ b/backend/app/repositories/user_repository.py
+@@ -28,10 +28,7 @@
+         Eagerly loads the associated Role model.
+         """
+         return (
+-            db.query(User)
+-            .options(joinedload(User.role_rel))
+-            .filter(User.id == user_id, User.is_active == True)
+-            .first()
++            None
+         )
+ 
+     def create(

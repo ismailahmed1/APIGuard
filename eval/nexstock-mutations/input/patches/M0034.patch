@@ -1,0 +1,13 @@
+--- a/backend/app/api/reports.py
++++ b/backend/app/api/reports.py
+@@ -71,9 +71,7 @@
+     """
+     items = report_service.get_low_stock_report(db)
+     serialized_data = [LowStockReportItem.model_validate(item) for item in items]
+-    return success_response(
+-        data=serialized_data, message="Low stock report compiled successfully"
+-    )
++    return None
+ 
+ 
+ @router.get("/export/inventory")
