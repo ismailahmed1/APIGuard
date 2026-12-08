@@ -473,3 +473,52 @@ def test_failed_workflow_step_names_the_step(server):
     assert result["detail"] == "step 1: unexpected status 200 (expected 404)"
     assert result["actual"]["step"] == 1
     assert result["category"] == "business_logic"
+
+    @pytest.mark.parametrize("changed", [False, True])
+    def test_metamorphic_repeated_get(server, changed):
+        calls = 0
+
+        def store(request):
+            nonlocal calls
+
+            if request.url.path == "/api/auth/login":
+                return shop(request)
+
+            calls += 1
+            name = "Lamp"
+
+            if changed and calls == 2:
+                name = "Different product"
+
+            return httpx.Response(
+                200,
+                json={"data": [{"id": 1, "name": name}]},
+            )
+
+        server["handler"]["value"] = store
+
+        workflow = make_test(
+            "metamorphic-get",
+            "GET",
+            "/api/products",
+        )
+
+        workflow.update(
+            type="stateful_workflow",
+            steps=[
+                {
+                    **make_test("second-get", "GET", "/api/products"),
+                    "checks": [
+                        {
+                            "path": "data",
+                            "equals": "{{r0.data}}",
+                        }
+                    ],
+                }
+            ],
+        )
+
+        (result,) = run([workflow])[2]
+
+        assert calls == 2
+        assert result["outcome"] == ("failed" if changed else "passed")
