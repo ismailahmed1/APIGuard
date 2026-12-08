@@ -1,0 +1,14 @@
+--- a/backend/app/api/inventory.py
++++ b/backend/app/api/inventory.py
+@@ -89,10 +89,7 @@
+     Protected: Requires valid JWT.
+     """
+     movement = inventory_service.stock_in(db, request, created_by=current_user["id"])
+-    return success_response(
+-        data=StockMovementOut.model_validate(movement),
+-        message="Stock added successfully",
+-    )
++    return None
+ 
+ 
+ @router.post("/stock-out", response_model=dict, status_code=status.HTTP_200_OK)

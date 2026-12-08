@@ -1,0 +1,11 @@
+--- a/backend/app/api/dashboard.py
++++ b/backend/app/api/dashboard.py
+@@ -34,7 +34,7 @@
+ 
+ @router.get("/inventory-trend", response_model=dict)
+ def get_inventory_trend(
+-    days: int = Query(30, description="Number of historical days to chart (default 30)", gt=0),
++    days: int = Query(30, description="Number of historical days to chart (default 30)", gt=1),
+     db: Session = Depends(get_db),
+     current_user: dict = Depends(get_current_user),
+ ) -> dict:

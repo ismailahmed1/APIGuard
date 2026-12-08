@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -93,7 +93,7 @@
+             )
+             new_max = (
+                 product_in.maximum_quantity
+-                if product_in.maximum_quantity is not None
++                if (not (product_in.maximum_quantity is not None))
+                 else db_inventory.maximum_quantity
+             )
+ 

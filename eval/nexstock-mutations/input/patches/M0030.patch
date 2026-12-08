@@ -1,0 +1,14 @@
+--- a/backend/app/api/products.py
++++ b/backend/app/api/products.py
+@@ -74,10 +74,7 @@
+     Protected: Requires Admin or Manager role.
+     """
+     product = product_service.update_product(db, product_id, product_in)
+-    return success_response(
+-        data=ProductOut.model_validate(product),
+-        message="Product updated successfully",
+-    )
++    return None
+ 
+ 
+ @router.delete("/{product_id}", response_model=dict)

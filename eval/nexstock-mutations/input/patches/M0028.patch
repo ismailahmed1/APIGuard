@@ -1,0 +1,14 @@
+--- a/backend/app/api/products.py
++++ b/backend/app/api/products.py
+@@ -39,10 +39,7 @@
+     Protected: Requires valid JWT.
+     """
+     product = product_service.get_product_by_id(db, product_id)
+-    return success_response(
+-        data=ProductOut.model_validate(product),
+-        message="Product retrieved successfully",
+-    )
++    return None
+ 
+ 
+ @router.post("", response_model=dict, status_code=status.HTTP_201_CREATED)

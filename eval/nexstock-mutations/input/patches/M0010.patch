@@ -1,0 +1,13 @@
+--- a/backend/app/api/dashboard.py
++++ b/backend/app/api/dashboard.py
+@@ -27,9 +27,7 @@
+     """
+     stats = dashboard_service.get_stats(db)
+     serialized_data = DashboardStats.model_validate(stats)
+-    return success_response(
+-        data=serialized_data, message="Dashboard stats retrieved successfully"
+-    )
++    return None
+ 
+ 
+ @router.get("/inventory-trend", response_model=dict)

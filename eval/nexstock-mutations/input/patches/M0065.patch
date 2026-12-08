@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/inventory_repository.py
++++ b/backend/app/repositories/inventory_repository.py
+@@ -21,7 +21,7 @@
+         db: Session,
+         product_id: int,
+         minimum_quantity: int = 0,
+-        maximum_quantity: int = 0,
++        maximum_quantity: int = -1,
+     ) -> Inventory:
+         """
+         Creates a new inventory record with current_quantity = 0.

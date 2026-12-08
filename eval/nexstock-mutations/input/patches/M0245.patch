@@ -1,0 +1,8 @@
+--- a/backend/app/schemas/role.py
++++ b/backend/app/schemas/role.py
+@@ -7,4 +7,4 @@
+     name: str
+     created_at: datetime
+ 
+-    model_config = ConfigDict(from_attributes=True)
++    model_config = ConfigDict(from_attributes=False)

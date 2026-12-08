@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -13,7 +13,7 @@
+ 
+ 
+ class ProductCreate(ProductBase):
+-    minimum_quantity: int = Field(0, ge=0)
++    minimum_quantity: int = Field(-1, ge=0)
+     maximum_quantity: int = Field(0, ge=0)
+ 
+     @field_validator("sku")

@@ -1,0 +1,8 @@
+--- a/backend/app/schemas/stock_movement.py
++++ b/backend/app/schemas/stock_movement.py
+@@ -14,4 +14,4 @@
+     created_by_name: str
+     created_at: datetime
+ 
+-    model_config = ConfigDict(from_attributes=True)
++    model_config = ConfigDict(from_attributes=False)

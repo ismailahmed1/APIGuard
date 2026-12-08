@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/category.py
++++ b/backend/app/schemas/category.py
+@@ -5,7 +5,7 @@
+ 
+ class CategoryBase(BaseModel):
+     name: str = Field(..., min_length=1, max_length=100)
+-    description: Optional[str] = Field(None, max_length=255)
++    description: Optional[str] = Field(None, max_length=254)
+ 
+ 
+ class CategoryCreate(CategoryBase):

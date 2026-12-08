@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -55,7 +55,7 @@
+         min_qty = self.minimum_quantity
+         max_qty = self.maximum_quantity
+         if min_qty is not None and max_qty is not None:
+-            if max_qty < min_qty:
++            if not (max_qty < min_qty):
+                 raise ValueError(
+                     "maximum_quantity must be greater than or equal to minimum_quantity"
+                 )

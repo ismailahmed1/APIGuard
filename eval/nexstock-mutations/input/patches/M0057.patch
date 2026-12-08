@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/inventory_repository.py
++++ b/backend/app/repositories/inventory_repository.py
+@@ -61,7 +61,7 @@
+         """
+         Updates min/max safety limits for stock levels.
+         """
+-        if minimum_quantity is not None:
++        if not (minimum_quantity is not None):
+             db_inventory.minimum_quantity = minimum_quantity
+         if maximum_quantity is not None:
+             db_inventory.maximum_quantity = maximum_quantity

@@ -1,0 +1,8 @@
+--- a/backend/app/api/products.py
++++ b/backend/app/api/products.py
+@@ -91,4 +91,4 @@
+     Protected: Requires Admin role only.
+     """
+     product_service.delete_product(db, product_id)
+-    return success_response(message="Product deleted successfully")
++    return None

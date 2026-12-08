@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/category_repository.py
++++ b/backend/app/repositories/category_repository.py
+@@ -40,7 +40,7 @@
+         db.add(db_category)
+         db.commit()
+         db.refresh(db_category)
+-        return db_category
++        return None
+ 
+     def update(
+         self, db: Session, db_category: Category, category_in: CategoryUpdate

@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -27,7 +27,7 @@
+         Raises NotFoundException if missing or inactive.
+         """
+         db_product = product_repository.get_by_id(db, product_id)
+-        if not db_product:
++        if not (not db_product):
+             raise NotFoundException(f"Product with ID {product_id} not found")
+         return db_product
+ 

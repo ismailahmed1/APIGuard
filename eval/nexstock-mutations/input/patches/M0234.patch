@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -37,7 +37,7 @@
+     name: Optional[str] = Field(None, min_length=1, max_length=100)
+     description: Optional[str] = Field(None, max_length=255)
+     category_id: Optional[int] = None
+-    unit_price: Optional[Decimal] = Field(None, gt=0, max_digits=10, decimal_places=2)
++    unit_price: Optional[Decimal] = Field(None, gt=0, max_digits=10, decimal_places=3)
+     minimum_quantity: Optional[int] = Field(None, ge=0)
+     maximum_quantity: Optional[int] = Field(None, ge=0)
+ 

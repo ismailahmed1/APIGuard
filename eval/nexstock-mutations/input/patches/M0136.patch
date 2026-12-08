@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/user_repository.py
++++ b/backend/app/repositories/user_repository.py
+@@ -54,7 +54,7 @@
+         db.add(db_user)
+         db.commit()
+         db.refresh(db_user)
+-        return db_user
++        return None
+ 
+ 
+ # Singleton instance

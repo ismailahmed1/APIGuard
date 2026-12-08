@@ -1,0 +1,11 @@
+--- a/backend/app/services/category_service.py
++++ b/backend/app/services/category_service.py
+@@ -60,7 +60,7 @@
+                     f"Category with name '{category_in.name}' already exists"
+                 )
+ 
+-        return category_repository.update(db, db_category, category_in)
++        return None
+ 
+     def delete_category(self, db: Session, category_id: int) -> None:
+         """

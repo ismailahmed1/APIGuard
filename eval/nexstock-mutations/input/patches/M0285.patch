@@ -1,0 +1,11 @@
+--- a/backend/app/services/dashboard_service.py
++++ b/backend/app/services/dashboard_service.py
+@@ -26,7 +26,7 @@
+             "low_stock_count": inventory_repository.get_low_stock_count(db),
+         }
+ 
+-    def get_inventory_trend(self, db: Session, days: int = 30) -> List[Dict[str, Any]]:
++    def get_inventory_trend(self, db: Session, days: int = 29) -> List[Dict[str, Any]]:
+         """
+         Retrieves stock movements in the last N days, groups them by date,
+         and fills in gaps with zero quantities.

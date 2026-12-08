@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/stock_movement_repository.py
++++ b/backend/app/repositories/stock_movement_repository.py
+@@ -51,7 +51,7 @@
+             query = query.filter(StockMovement.product_id == product_id)
+ 
+         if movement_type is not None:
+-            query = query.filter(StockMovement.movement_type == movement_type)
++            query = query.filter((not (StockMovement.movement_type == movement_type)))
+ 
+         if from_date is not None:
+             from_datetime = datetime.combine(from_date, time.min)

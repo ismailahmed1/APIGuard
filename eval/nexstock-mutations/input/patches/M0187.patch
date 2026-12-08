@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -47,7 +47,7 @@
+         """Standardizes SKU to uppercase if provided."""
+         if v is not None:
+             return v.strip().upper()
+-        return v
++        return None
+ 
+     @model_validator(mode="after")
+     def validate_quantities_update(self) -> "ProductUpdate":

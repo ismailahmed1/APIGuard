@@ -1,0 +1,11 @@
+--- a/backend/app/services/category_service.py
++++ b/backend/app/services/category_service.py
+@@ -38,7 +38,7 @@
+         Creates a new category.
+         Ensures name uniqueness (case-insensitive).
+         """
+-        if category_repository.exists_by_name(db, category_in.name):
++        if not (category_repository.exists_by_name(db, category_in.name)):
+             raise DuplicateException(
+                 f"Category with name '{category_in.name}' already exists"
+             )

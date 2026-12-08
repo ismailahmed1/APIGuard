@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/stock_movement_repository.py
++++ b/backend/app/repositories/stock_movement_repository.py
+@@ -53,7 +53,7 @@
+         if movement_type is not None:
+             query = query.filter(StockMovement.movement_type == movement_type)
+ 
+-        if from_date is not None:
++        if (not (from_date is not None)):
+             from_datetime = datetime.combine(from_date, time.min)
+             query = query.filter(StockMovement.created_at >= from_datetime)
+ 

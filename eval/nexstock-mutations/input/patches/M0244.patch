@@ -1,0 +1,8 @@
+--- a/backend/app/schemas/report.py
++++ b/backend/app/schemas/report.py
+@@ -43,4 +43,4 @@
+     shortage: int
+ 
+     class Config:
+-        from_attributes = True
++        from_attributes = False

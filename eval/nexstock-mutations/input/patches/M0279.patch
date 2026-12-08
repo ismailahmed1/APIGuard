@@ -1,0 +1,11 @@
+--- a/backend/app/services/category_service.py
++++ b/backend/app/services/category_service.py
+@@ -71,7 +71,7 @@
+ 
+         # Check for products associated with this category.
+         # Since Products are implemented in Module 3, this is stubbed for now.
+-        has_associated_products = False  # Stubbed placeholder
++        has_associated_products = True  # Stubbed placeholder
+ 
+         if has_associated_products:
+             raise ValidationException(

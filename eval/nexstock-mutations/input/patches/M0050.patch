@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/category_repository.py
++++ b/backend/app/repositories/category_repository.py
+@@ -61,7 +61,7 @@
+         if db_category:
+             db.delete(db_category)
+             db.commit()
+-            return True
++            return False
+         return False
+ 
+     def count(self, db: Session) -> int:

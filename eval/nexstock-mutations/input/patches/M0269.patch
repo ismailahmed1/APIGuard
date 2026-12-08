@@ -1,0 +1,11 @@
+--- a/backend/app/services/auth_service.py
++++ b/backend/app/services/auth_service.py
+@@ -60,7 +60,7 @@
+             email="admin@nexstock.com",
+             password_hash=hashed_pwd,
+             role_id=admin_role.id,
+-            is_active=True,
++            is_active=False,
+         )
+         db.add(admin_user)
+         db.commit()

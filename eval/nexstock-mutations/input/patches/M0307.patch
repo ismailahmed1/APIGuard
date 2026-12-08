@@ -1,0 +1,11 @@
+--- a/backend/app/services/inventory_service.py
++++ b/backend/app/services/inventory_service.py
+@@ -93,7 +93,7 @@
+ 
+         # Enforce stock validation constraint
+         db_inventory = product.inventory
+-        if db_inventory.current_quantity < request.quantity:
++        if (not (db_inventory.current_quantity < request.quantity)):
+             raise InsufficientStockException(
+                 f"Cannot withdraw {request.quantity} units. "
+                 f"Only {db_inventory.current_quantity} units available in stock."

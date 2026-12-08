@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/user_repository.py
++++ b/backend/app/repositories/user_repository.py
+@@ -18,7 +18,7 @@
+         return (
+             db.query(User)
+             .options(joinedload(User.role_rel))
+-            .filter(User.email.ilike(email), User.is_active == True)
++            .filter(User.email.ilike(email), User.is_active == False)
+             .first()
+         )
+ 

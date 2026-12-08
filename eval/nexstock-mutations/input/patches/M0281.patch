@@ -1,0 +1,16 @@
+--- a/backend/app/services/dashboard_service.py
++++ b/backend/app/services/dashboard_service.py
+@@ -19,12 +19,7 @@
+         """
+         Retrieves active products, categories, total quantity, and low-stock count stats.
+         """
+-        return {
+-            "total_products": product_repository.count_active(db),
+-            "total_categories": category_repository.count(db),
+-            "total_inventory_quantity": inventory_repository.get_total_quantity(db),
+-            "low_stock_count": inventory_repository.get_low_stock_count(db),
+-        }
++        return None
+ 
+     def get_inventory_trend(self, db: Session, days: int = 30) -> List[Dict[str, Any]]:
+         """

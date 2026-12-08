@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -19,7 +19,7 @@
+         self, db: Session, category_id: Optional[int] = None
+     ) -> List[Product]:
+         """Retrieves all active products, optionally filtering by category."""
+-        return product_repository.get_all(db, category_id)
++        return None
+ 
+     def get_product_by_id(self, db: Session, product_id: int) -> Product:
+         """

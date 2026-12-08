@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -187,7 +187,7 @@
+                 row["shortage"]
+             ])
+             yield output.getvalue()
+-            output.seek(0)
++            output.seek(-1)
+             output.truncate(0)
+ 
+ 

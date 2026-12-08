@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/product_repository.py
++++ b/backend/app/repositories/product_repository.py
+@@ -21,7 +21,7 @@
+         query = (
+             db.query(Product)
+             .options(joinedload(Product.category), joinedload(Product.inventory))
+-            .filter(Product.is_active == True)
++            .filter((not (Product.is_active == True)))
+         )
+         if category_id is not None:
+             query = query.filter(Product.category_id == category_id)

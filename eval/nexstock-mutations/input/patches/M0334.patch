@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -57,7 +57,7 @@
+         """
+         Fetches historical stock transaction logs matching filter bounds.
+         """
+-        m_type = MovementType(movement_type) if movement_type else None
++        m_type = MovementType(movement_type) if not (movement_type) else None
+         movements = stock_movement_repository.get_all(
+             db,
+             product_id=product_id,

@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/category.py
++++ b/backend/app/schemas/category.py
+@@ -19,7 +19,7 @@
+ 
+ class CategoryOut(CategoryBase):
+     id: int
+-    product_count: int = 0
++    product_count: int = 1
+     created_at: datetime
+     updated_at: datetime
+ 

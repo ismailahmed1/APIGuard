@@ -1,0 +1,11 @@
+--- a/backend/app/services/auth_service.py
++++ b/backend/app/services/auth_service.py
+@@ -23,7 +23,7 @@
+         if not user:
+             return None
+ 
+-        if not verify_password(password, user.password_hash):
++        if not (not verify_password(password, user.password_hash)):
+             return None
+ 
+         return user

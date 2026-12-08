@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/user.py
++++ b/backend/app/schemas/user.py
+@@ -17,7 +17,7 @@
+     email: Optional[EmailStr] = None
+     is_active: Optional[bool] = None
+ 
+-    model_config = ConfigDict(from_attributes=True)
++    model_config = ConfigDict(from_attributes=False)
+ 
+ 
+ class UserOut(BaseModel):

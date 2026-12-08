@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -152,7 +152,7 @@
+             "Type", "Quantity", "Remarks", "Created By ID"
+         ])
+         yield output.getvalue()
+-        output.seek(0)
++        output.seek(1)
+         output.truncate(0)
+ 
+         for row in data:

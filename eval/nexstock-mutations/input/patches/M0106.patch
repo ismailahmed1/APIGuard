@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/product_repository.py
++++ b/backend/app/repositories/product_repository.py
+@@ -79,7 +79,7 @@
+         Extracts only product attributes, ignoring inventory updates.
+         """
+         update_data = product_in.model_dump(
+-            exclude={"minimum_quantity", "maximum_quantity"}, exclude_unset=True
++            exclude={"minimum_quantity", "maximum_quantity"}, exclude_unset=False
+         )
+         for field, value in update_data.items():
+             setattr(db_product, field, value)

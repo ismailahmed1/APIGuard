@@ -1,0 +1,14 @@
+--- a/backend/app/repositories/product_repository.py
++++ b/backend/app/repositories/product_repository.py
+@@ -33,10 +33,7 @@
+         Eagerly loads category and inventory.
+         """
+         return (
+-            db.query(Product)
+-            .options(joinedload(Product.category), joinedload(Product.inventory))
+-            .filter(Product.id == product_id, Product.is_active == True)
+-            .first()
++            None
+         )
+ 
+     def get_by_sku(self, db: Session, sku: str) -> Optional[Product]:

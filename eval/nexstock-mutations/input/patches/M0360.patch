@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -41,7 +41,7 @@
+                 "maximum_quantity": p.maximum_quantity,
+                 "unit_price": price,
+                 "total_value": val,
+-                "status": "Low Stock" if is_low else "In Stock",
++                "status": "Low Stock" if not (is_low) else "In Stock",
+             })
+ 
+         return report

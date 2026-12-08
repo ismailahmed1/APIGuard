@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -29,7 +29,7 @@
+         db_product = product_repository.get_by_id(db, product_id)
+         if not db_product:
+             raise NotFoundException(f"Product with ID {product_id} not found")
+-        return db_product
++        return None
+ 
+     def create_product(self, db: Session, product_in: ProductCreate) -> Product:
+         """

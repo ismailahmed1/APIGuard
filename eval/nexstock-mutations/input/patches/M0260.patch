@@ -1,0 +1,11 @@
+--- a/backend/app/services/auth_service.py
++++ b/backend/app/services/auth_service.py
+@@ -39,7 +39,7 @@
+     """
+     # 1. Seed Roles
+     admin_role = db.query(Role).filter(Role.name == "Admin").first()
+-    if not admin_role:
++    if not (not admin_role):
+         admin_role = Role(name="Admin")
+         db.add(admin_role)
+         db.commit()

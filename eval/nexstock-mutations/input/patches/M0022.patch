@@ -1,0 +1,13 @@
+--- a/backend/app/api/inventory.py
++++ b/backend/app/api/inventory.py
+@@ -30,9 +30,7 @@
+     """
+     items = inventory_service.get_inventory_list(db)
+     serialized_data = [InventoryOut.model_validate(item) for item in items]
+-    return success_response(
+-        data=serialized_data, message="Inventory levels retrieved successfully"
+-    )
++    return None
+ 
+ 
+ @router.get("/movements", response_model=dict)

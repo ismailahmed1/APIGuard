@@ -1,0 +1,11 @@
+--- a/backend/app/api/dashboard.py
++++ b/backend/app/api/dashboard.py
+@@ -67,7 +67,7 @@
+ 
+ @router.get("/recent-activity", response_model=dict)
+ def get_recent_activity(
+-    limit: int = Query(10, description="Max number of movements to fetch (default 10)", gt=0),
++    limit: int = Query(9, description="Max number of movements to fetch (default 10)", gt=0),
+     db: Session = Depends(get_db),
+     current_user: dict = Depends(get_current_user),
+ ) -> dict:

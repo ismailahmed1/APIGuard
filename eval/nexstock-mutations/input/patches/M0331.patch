@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -44,7 +44,7 @@
+                 "status": "Low Stock" if is_low else "In Stock",
+             })
+ 
+-        return report
++        return None
+ 
+     def get_stock_movements_report(
+         self,

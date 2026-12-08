@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/user.py
++++ b/backend/app/schemas/user.py
+@@ -9,7 +9,7 @@
+     password: str = Field(..., min_length=8)
+     role_id: int = Field(...)
+ 
+-    model_config = ConfigDict(from_attributes=True)
++    model_config = ConfigDict(from_attributes=False)
+ 
+ 
+ class UserUpdate(BaseModel):

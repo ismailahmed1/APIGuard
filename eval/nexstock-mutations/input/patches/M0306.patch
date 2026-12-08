@@ -1,0 +1,11 @@
+--- a/backend/app/services/inventory_service.py
++++ b/backend/app/services/inventory_service.py
+@@ -43,7 +43,7 @@
+         Retrieves current stock level and status parameters for a single product.
+         """
+         p = product_service.get_product_by_id(db, product_id)
+-        is_low = p.current_quantity <= p.minimum_quantity
++        is_low = (not (p.current_quantity <= p.minimum_quantity))
+         return {
+             "id": p.id,
+             "product_name": p.name,

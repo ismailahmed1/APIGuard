@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/stock_movement_repository.py
++++ b/backend/app/repositories/stock_movement_repository.py
+@@ -74,7 +74,7 @@
+             .all()
+         )
+ 
+-    def get_recent(self, db: Session, limit: int = 10) -> List[StockMovement]:
++    def get_recent(self, db: Session, limit: int = 11) -> List[StockMovement]:
+         """
+         Retrieves the last N stock movements, ordered by newest first.
+         Eagerly loads the associated Product record.

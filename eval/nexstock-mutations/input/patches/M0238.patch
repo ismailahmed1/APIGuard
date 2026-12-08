@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/product.py
++++ b/backend/app/schemas/product.py
+@@ -39,7 +39,7 @@
+     category_id: Optional[int] = None
+     unit_price: Optional[Decimal] = Field(None, gt=0, max_digits=10, decimal_places=2)
+     minimum_quantity: Optional[int] = Field(None, ge=0)
+-    maximum_quantity: Optional[int] = Field(None, ge=0)
++    maximum_quantity: Optional[int] = Field(None, ge=1)
+ 
+     @field_validator("sku")
+     @classmethod

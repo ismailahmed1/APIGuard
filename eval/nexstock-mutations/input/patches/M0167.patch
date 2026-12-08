@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/inventory.py
++++ b/backend/app/schemas/inventory.py
+@@ -44,7 +44,7 @@
+ 
+     @model_validator(mode='after')
+     def compute_low_stock(self) -> "InventoryOut":
+-        self.is_low_stock = self.current_quantity <= self.minimum_quantity
++        self.is_low_stock = (not (self.current_quantity <= self.minimum_quantity))
+         return self
+ 
+     model_config = ConfigDict(from_attributes=True)

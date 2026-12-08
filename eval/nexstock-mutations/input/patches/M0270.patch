@@ -1,0 +1,11 @@
+--- a/backend/app/services/category_service.py
++++ b/backend/app/services/category_service.py
+@@ -19,7 +19,7 @@
+ 
+     def get_all_categories(self, db: Session) -> List[Category]:
+         """Retrieves all category records."""
+-        return category_repository.get_all(db)
++        return None
+ 
+     def get_category_by_id(self, db: Session, category_id: int) -> Category:
+         """

@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -161,7 +161,7 @@
+                 row["type"], row["quantity"], row["remarks"] or "", row["created_by"]
+             ])
+             yield output.getvalue()
+-            output.seek(0)
++            output.seek(-1)
+             output.truncate(0)
+ 
+     def export_low_stock_csv(self, db: Session) -> Generator[str, None, None]:

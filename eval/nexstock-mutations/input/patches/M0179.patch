@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/inventory.py
++++ b/backend/app/schemas/inventory.py
+@@ -36,7 +36,7 @@
+     product_name: str
+     sku: str
+     current_quantity: int = Field(..., ge=0)
+-    minimum_quantity: int = Field(..., ge=0)
++    minimum_quantity: int = Field(..., ge=1)
+     maximum_quantity: int = Field(..., ge=0)
+     status: str  # "Low Stock" vs "In Stock"
+     is_low_stock: bool

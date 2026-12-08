@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -56,7 +56,7 @@
+             maximum_quantity=product_in.maximum_quantity,
+         )
+ 
+-        return db_product
++        return None
+ 
+     def update_product(
+         self, db: Session, product_id: int, product_in: ProductUpdate

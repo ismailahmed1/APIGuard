@@ -1,0 +1,11 @@
+--- a/backend/app/api/reports.py
++++ b/backend/app/api/reports.py
+@@ -114,7 +114,7 @@
+         movement_type=movement_type,
+     )
+     headers = {"Content-Disposition": 'attachment; filename="stock_movements_report.csv"'}
+-    return StreamingResponse(generator, media_type="text/csv", headers=headers)
++    return None
+ 
+ 
+ @router.get("/export/low-stock")

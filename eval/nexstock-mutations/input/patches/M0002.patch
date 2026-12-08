@@ -1,0 +1,11 @@
+--- a/backend/app/api/auth.py
++++ b/backend/app/api/auth.py
+@@ -38,7 +38,7 @@
+         "user": UserOut.model_validate(user),
+     }
+ 
+-    return success_response(data=token_response, message="Login successful")
++    return None
+ 
+ 
+ @router.get("/me", response_model=dict)

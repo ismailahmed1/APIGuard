@@ -1,0 +1,11 @@
+--- a/backend/app/services/dashboard_service.py
++++ b/backend/app/services/dashboard_service.py
+@@ -46,7 +46,7 @@
+         for m in movements:
+             m_date_str = m.created_at.date().strftime("%Y-%m-%d")
+             if m_date_str in trend_map:
+-                if m.movement_type == MovementType.IN:
++                if (not (m.movement_type == MovementType.IN)):
+                     trend_map[m_date_str]["stock_in"] += m.quantity
+                 elif m.movement_type == MovementType.OUT:
+                     trend_map[m_date_str]["stock_out"] += m.quantity

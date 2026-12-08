@@ -1,0 +1,11 @@
+--- a/backend/app/services/inventory_service.py
++++ b/backend/app/services/inventory_service.py
+@@ -23,7 +23,7 @@
+         inventory_items = []
+ 
+         for p in products:
+-            is_low = p.current_quantity <= p.minimum_quantity
++            is_low = (not (p.current_quantity <= p.minimum_quantity))
+             item = {
+                 "id": p.id,
+                 "product_name": p.name,

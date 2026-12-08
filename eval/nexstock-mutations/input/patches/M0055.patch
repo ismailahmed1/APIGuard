@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/inventory_repository.py
++++ b/backend/app/repositories/inventory_repository.py
+@@ -44,7 +44,7 @@
+         Directly sets/updates the current quantity of stock for a product.
+         """
+         db_inventory = self.get_by_product(db, product_id)
+-        if db_inventory:
++        if not (db_inventory):
+             db_inventory.current_quantity = quantity
+             db.add(db_inventory)
+             db.commit()

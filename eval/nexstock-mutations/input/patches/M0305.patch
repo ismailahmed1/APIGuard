@@ -1,0 +1,11 @@
+--- a/backend/app/services/inventory_service.py
++++ b/backend/app/services/inventory_service.py
+@@ -112,7 +112,7 @@
+             created_by=created_by,
+             remarks=request.remarks,
+         )
+-        return movement
++        return None
+ 
+ 
+ # Singleton instance

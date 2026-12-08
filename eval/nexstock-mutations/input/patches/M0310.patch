@@ -1,0 +1,11 @@
+--- a/backend/app/services/inventory_service.py
++++ b/backend/app/services/inventory_service.py
+@@ -32,7 +32,7 @@
+                 "minimum_quantity": p.minimum_quantity,
+                 "maximum_quantity": p.maximum_quantity,
+                 "is_low_stock": is_low,
+-                "status": "Low Stock" if is_low else "In Stock",
++                "status": "Low Stock" if not (is_low) else "In Stock",
+             }
+             inventory_items.append(item)
+ 

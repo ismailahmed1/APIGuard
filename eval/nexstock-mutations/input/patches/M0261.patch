@@ -1,0 +1,11 @@
+--- a/backend/app/services/auth_service.py
++++ b/backend/app/services/auth_service.py
+@@ -46,7 +46,7 @@
+         db.refresh(admin_role)
+ 
+     manager_role = db.query(Role).filter(Role.name == "Manager").first()
+-    if not manager_role:
++    if not (not manager_role):
+         manager_role = Role(name="Manager")
+         db.add(manager_role)
+         db.commit()

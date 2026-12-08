@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/category_repository.py
++++ b/backend/app/repositories/category_repository.py
+@@ -13,7 +13,7 @@
+ 
+     def get_all(self, db: Session) -> List[Category]:
+         """Retrieves all category records."""
+-        return db.query(Category).all()
++        return None
+ 
+     def get_by_id(self, db: Session, category_id: int) -> Optional[Category]:
+         """Retrieves a single category by primary key ID."""

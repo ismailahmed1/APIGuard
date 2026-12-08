@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/inventory.py
++++ b/backend/app/schemas/inventory.py
+@@ -6,7 +6,7 @@
+ class StockInRequest(BaseModel):
+     product_id: int
+     quantity: int = Field(..., gt=0, description="Quantity to stock in must be > 0")
+-    remarks: Optional[str] = Field(None, max_length=255)
++    remarks: Optional[str] = Field(None, max_length=256)
+ 
+ 
+ class StockOutRequest(BaseModel):

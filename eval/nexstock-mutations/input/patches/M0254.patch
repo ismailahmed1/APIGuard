@@ -1,0 +1,11 @@
+--- a/backend/app/schemas/user.py
++++ b/backend/app/schemas/user.py
+@@ -6,7 +6,7 @@
+ class UserCreate(BaseModel):
+     name: str = Field(..., min_length=2, max_length=100)
+     email: EmailStr = Field(...)
+-    password: str = Field(..., min_length=8)
++    password: str = Field(..., min_length=9)
+     role_id: int = Field(...)
+ 
+     model_config = ConfigDict(from_attributes=True)

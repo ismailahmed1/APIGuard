@@ -1,0 +1,11 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -110,7 +110,7 @@
+                 maximum_quantity=product_in.maximum_quantity,
+             )
+ 
+-        return db_product
++        return None
+ 
+     def delete_product(self, db: Session, product_id: int) -> None:
+         """Soft deletes a product."""

@@ -1,0 +1,20 @@
+--- a/backend/app/services/dashboard_service.py
++++ b/backend/app/services/dashboard_service.py
+@@ -82,16 +82,7 @@
+         Retrieves recent movements and formats user creator string.
+         """
+         movements = stock_movement_repository.get_recent(db, limit=limit)
+-        return [
+-            {
+-                "product_name": m.product_name,
+-                "type": m.movement_type.value,
+-                "quantity": m.quantity,
+-                "date": m.created_at,
+-                "created_by_name": f"User #{m.created_by}",
+-            }
+-            for m in movements
+-        ]
++        return None
+ 
+ 
+ # Singleton instance

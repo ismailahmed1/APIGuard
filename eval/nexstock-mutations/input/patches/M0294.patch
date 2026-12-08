@@ -1,0 +1,11 @@
+--- a/backend/app/services/dashboard_service.py
++++ b/backend/app/services/dashboard_service.py
+@@ -38,7 +38,7 @@
+         trend_map: Dict[str, Dict[str, int]] = {}
+         for i in range(days):
+             date_str = (start_date + timedelta(days=i)).strftime("%Y-%m-%d")
+-            trend_map[date_str] = {"stock_in": 0, "stock_out": 0}
++            trend_map[date_str] = {"stock_in": 0, "stock_out": -1}
+ 
+         # Fetch movements in range
+         movements = stock_movement_repository.get_all(db, from_date=start_date)

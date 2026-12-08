@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/product_repository.py
++++ b/backend/app/repositories/product_repository.py
+@@ -99,7 +99,7 @@
+             .filter(Product.id == product_id, Product.is_active == True)
+             .first()
+         )
+-        if db_product:
++        if not (db_product):
+             db_product.is_active = False
+             db.add(db_product)
+             db.commit()

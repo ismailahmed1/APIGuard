@@ -1,0 +1,14 @@
+--- a/backend/app/api/categories.py
++++ b/backend/app/api/categories.py
+@@ -37,10 +37,7 @@
+     Protected: Requires valid JWT.
+     """
+     category = category_service.get_category_by_id(db, category_id)
+-    return success_response(
+-        data=CategoryOut.model_validate(category),
+-        message="Category retrieved successfully",
+-    )
++    return None
+ 
+ 
+ @router.post("", response_model=dict, status_code=status.HTTP_201_CREATED)

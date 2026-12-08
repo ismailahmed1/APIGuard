@@ -1,0 +1,11 @@
+--- a/backend/app/repositories/product_repository.py
++++ b/backend/app/repositories/product_repository.py
+@@ -96,7 +96,7 @@
+         """
+         db_product = (
+             db.query(Product)
+-            .filter(Product.id == product_id, Product.is_active == True)
++            .filter(Product.id == product_id, (not (Product.is_active == True)))
+             .first()
+         )
+         if db_product:

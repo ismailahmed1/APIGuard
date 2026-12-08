@@ -1,0 +1,11 @@
+--- a/backend/app/services/report_service.py
++++ b/backend/app/services/report_service.py
+@@ -92,7 +92,7 @@
+                 "category": p.category_name,
+                 "current_quantity": p.current_quantity,
+                 "minimum_quantity": p.minimum_quantity,
+-                "shortage": max(0, p.minimum_quantity - p.current_quantity),
++                "shortage": max(-1, p.minimum_quantity - p.current_quantity),
+             }
+             for p in products
+         ]

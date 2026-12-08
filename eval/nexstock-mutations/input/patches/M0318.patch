@@ -1,0 +1,13 @@
+--- a/backend/app/services/product_service.py
++++ b/backend/app/services/product_service.py
+@@ -82,8 +82,8 @@
+ 
+         # Update Inventory limits if provided
+         if (
+-            product_in.minimum_quantity is not None
+-            or product_in.maximum_quantity is not None
++            not (product_in.minimum_quantity is not None
++            or product_in.maximum_quantity is not None)
+         ):
+             db_inventory = db_product.inventory
+             new_min = (
