@@ -1,0 +1,58 @@
+{
+  "suite_id": "20261128-020639",
+  "total_faults": 6,
+  "counts": {
+    "both_detected": 1,
+    "apiguard_only": 5,
+    "schemathesis_only": 0,
+    "neither_detected": 0
+  },
+  "disagreement_count": 5,
+  "disagreements": [
+    {
+      "fault_id": "F01-products-list-without-auth",
+      "category": "Unauthorized access",
+      "operation": "GET /api/products",
+      "apiguard_detected": true,
+      "schemathesis_detected": false,
+      "classification": "apiguard_only",
+      "requires_investigation": true
+    },
+    {
+      "fault_id": "F03-product-negative-price-accepted",
+      "category": "Input validation removed",
+      "operation": "POST /api/products",
+      "apiguard_detected": true,
+      "schemathesis_detected": false,
+      "classification": "apiguard_only",
+      "requires_investigation": true
+    },
+    {
+      "fault_id": "F04-category-delete-manager-allowed",
+      "category": "Broken authorization",
+      "operation": "DELETE /api/categories/{category_id}",
+      "apiguard_detected": true,
+      "schemathesis_detected": false,
+      "classification": "apiguard_only",
+      "requires_investigation": true
+    },
+    {
+      "fault_id": "F05-products-ignore-category-filter",
+      "category": "Business-logic and semantic testing",
+      "operation": "GET /api/products",
+      "apiguard_detected": true,
+      "schemathesis_detected": false,
+      "classification": "apiguard_only",
+      "requires_investigation": true
+    },
+    {
+      "fault_id": "F06-product-delete-no-effect",
+      "category": "Stateful workflow testing",
+      "operation": "DELETE /api/products/{product_id}",
+      "apiguard_detected": true,
+      "schemathesis_detected": false,
+      "classification": "apiguard_only",
+      "requires_investigation": true
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "application": "original",
+    "request": "GET /api/products?category_id=3",
+    "role": "admin",
+    "apiguard": "passed",
+    "apiguard_run_id": "20261209-162850",
+    "schemathesis": {
+      "outcome": "passed",
+      "status": 200,
+      "checks": [
+        "not_a_server_error",
+        "status_code_conformance",
+        "content_type_conformance",
+        "response_schema_conformance"
+      ],
+      "product_count": 3,
+      "returned_categories": [
+        3
+      ],
+      "incorrect_category_count": 0
+    },
+    "disagreement": false
+  },
+  {
+    "application": "F05-products-ignore-category-filter",
+    "request": "GET /api/products?category_id=3",
+    "role": "admin",
+    "apiguard": "failed",
+    "apiguard_run_id": "20261209-162918",
+    "schemathesis": {
+      "outcome": "passed",
+      "status": 200,
+      "checks": [
+        "not_a_server_error",
+        "status_code_conformance",
+        "content_type_conformance",
+        "response_schema_conformance"
+      ],
+      "product_count": 30,
+      "returned_categories": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "incorrect_category_count": 27
+    },
+    "disagreement": true
+  }
+]
