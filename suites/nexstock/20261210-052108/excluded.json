@@ -1,0 +1,45 @@
+[
+  {
+    "test": {
+      "id": "products-delete-forbidden-workflow",
+      "type": "stateful_workflow",
+      "description": "Manager delete is forbidden and product 28 still exists",
+      "method": "DELETE",
+      "path": "/api/products/{product_id}",
+      "role": "manager",
+      "path_params": [
+        {
+          "name": "product_id",
+          "value": "28"
+        }
+      ],
+      "query_params": [],
+      "body_json": "",
+      "expected_status": 403,
+      "checks": [],
+      "steps": [
+        {
+          "method": "GET",
+          "path": "/api/products/{product_id}",
+          "role": "manager",
+          "path_params": [
+            {
+              "name": "product_id",
+              "value": "28"
+            }
+          ],
+          "query_params": [],
+          "body_json": "",
+          "expected_status": 200,
+          "checks": [
+            {
+              "path": "data.id",
+              "equals_json": "28"
+            }
+          ]
+        }
+      ]
+    },
+    "reason": "expected status 403 is not documented for this operation"
+  }
+]

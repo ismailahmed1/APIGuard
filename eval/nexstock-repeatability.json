@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-10",
+  "model": "claude-opus-5-5",
+  "effort": "medium",
+  "tags": [
+    "Authentication",
+    "Categories",
+    "Products",
+    "Inventory"
+  ],
+  "spec_sha256": "b4aacb45eeb4872f4d61c42ca0202df289d16b9f31f70375750a9a4d7f6d4199",
+  "suites": {
+    "suites": {
+      "20261210-052108": {
+        "tests": 162,
+        "excluded": 1,
+        "by_type": {
+          "happy_path": 30,
+          "schema_validation": 27,
+          "authentication": 16,
+          "authorization": 2,
+          "boundary_value": 48,
+          "fuzz": 30,
+          "stateful_workflow": 9
+        },
+        "operations": 17,
+        "ai_usage": {
+          "calls": 7,
+          "input_tokens": 12024,
+          "output_tokens": 28920,
+          "cache_write_tokens": 3306,
+          "cache_read_tokens": 19836,
+          "seconds": 213.7,
+          "cost_usd": 0.647
+        },
+        "generation_seconds": 213.7
+      },
+      "20261210-052449": {
+        "tests": 173,
+        "excluded": 0,
+        "by_type": {
+          "happy_path": 34,
+          "schema_validation": 30,
+          "authentication": 16,
+          "authorization": 2,
+          "boundary_value": 48,
+          "fuzz": 33,
+          "stateful_workflow": 10
+        },
+        "operations": 17,
+        "ai_usage": {
+          "calls": 6,
+          "input_tokens": 9689,
+          "output_tokens": 30714,
+          "cache_write_tokens": 0,
+          "cache_read_tokens": 19836,
+          "seconds": 220.0,
+          "cost_usd": 0.657
+        },
+        "generation_seconds": 220.0
+      },
+      "20261210-052833": {
+        "tests": 171,
+        "excluded": 0,
+        "by_type": {
+          "happy_path": 32,
+          "schema_validation": 28,
+          "authentication": 16,
+          "authorization": 2,
+          "boundary_value": 51,
+          "fuzz": 32,
+          "stateful_workflow": 10
+        },
+        "operations": 17,
+        "ai_usage": {
+          "calls": 6,
+          "input_tokens": 10471,
+          "output_tokens": 30869,
+          "cache_write_tokens": 0,
+          "cache_read_tokens": 19836,
+          "seconds": 222.8,
+          "cost_usd": 0.6632
+        },
+        "generation_seconds": 222.8
+      }
+    },
+    "pairs": [
+      {
+        "a": "20261210-052108",
+        "b": "20261210-052449",
+        "strict": {
+          "shared": 79,
+          "jaccard": 0.309
+        },
+        "loose": {
+          "shared": 144,
+          "jaccard": 0.754
+        }
+      },
+      {
+        "a": "20261210-052108",
+        "b": "20261210-052833",
+        "strict": {
+          "shared": 68,
+          "jaccard": 0.257
+        },
+        "loose": {
+          "shared": 138,
+          "jaccard": 0.708
+        }
+      },
+      {
+        "a": "20261210-052449",
+        "b": "20261210-052833",
+        "strict": {
+          "shared": 73,
+          "jaccard": 0.269
+        },
+        "loose": {
+          "shared": 149,
+          "jaccard": 0.764
+        }
+      }
+    ],
+    "in_all_strict": 54,
+    "in_all_loose": 133,
+    "operations_in_all": 17,
+    "operations_in_any": 17
+  },
+  "original_app_runs": {
+    "20261210-052108": {
+      "passed": 146,
+      "failed": 16,
+      "run": "20261210-052846"
+    },
+    "20261210-052449": {
+      "passed": 159,
+      "failed": 14,
+      "run": "20261210-053419"
+    },
+    "20261210-052833": {
+      "passed": 154,
+      "failed": 17,
+      "run": "20261210-054011"
+    }
+  },
+  "fault_evaluations": {
+    "20261210-052108": {
+      "suite_id": "20261210-052108",
+      "tests": 162,
+      "original_failing_operations": {
+        "apiguard": 6,
+        "schemathesis": 16
+      },
+      "faults": [
+        {
+          "id": "F01-products-list-without-auth",
+          "category": "Unauthorized access",
+          "operation": "GET /api/products",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F02-category-create-wrong-status",
+          "category": "Wrong status code",
+          "operation": "POST /api/categories",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": true,
+            "other_new_failures": [
+              "Stateful tests"
+            ],
+            "text": "DETECTED (+1 other)"
+          }
+        },
+        {
+          "id": "F03-product-negative-price-accepted",
+          "category": "Input validation removed",
+          "operation": "POST /api/products",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F04-category-delete-manager-allowed",
+          "category": "Broken authorization",
+          "operation": "DELETE /api/categories/{category_id}",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F05-products-ignore-category-filter",
+          "category": "Business-logic and semantic testing",
+          "operation": "GET /api/products",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F06-product-delete-no-effect",
+          "category": "Stateful workflow testing",
+          "operation": "DELETE /api/products/{product_id}",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        }
+      ]
+    },
+    "20261210-052449": {
+      "suite_id": "20261210-052449",
+      "tests": 173,
+      "original_failing_operations": {
+        "apiguard": 6,
+        "schemathesis": 16
+      },
+      "faults": [
+        {
+          "id": "F01-products-list-without-auth",
+          "category": "Unauthorized access",
+          "operation": "GET /api/products",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F02-category-create-wrong-status",
+          "category": "Wrong status code",
+          "operation": "POST /api/categories",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": true,
+            "other_new_failures": [
+              "Stateful tests"
+            ],
+            "text": "DETECTED (+1 other)"
+          }
+        },
+        {
+          "id": "F03-product-negative-price-accepted",
+          "category": "Input validation removed",
+          "operation": "POST /api/products",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F04-category-delete-manager-allowed",
+          "category": "Broken authorization",
+          "operation": "DELETE /api/categories/{category_id}",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F05-products-ignore-category-filter",
+          "category": "Business-logic and semantic testing",
+          "operation": "GET /api/products",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [
+              "POST /api/products"
+            ],
+            "text": "DETECTED (+1 other)"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F06-product-delete-no-effect",
+          "category": "Stateful workflow testing",
+          "operation": "DELETE /api/products/{product_id}",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [
+              "POST /api/products"
+            ],
+            "text": "DETECTED (+1 other)"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        }
+      ]
+    },
+    "20261210-052833": {
+      "suite_id": "20261210-052833",
+      "tests": 171,
+      "original_failing_operations": {
+        "apiguard": 6,
+        "schemathesis": 16
+      },
+      "faults": [
+        {
+          "id": "F01-products-list-without-auth",
+          "category": "Unauthorized access",
+          "operation": "GET /api/products",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F02-category-create-wrong-status",
+          "category": "Wrong status code",
+          "operation": "POST /api/categories",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": true,
+            "other_new_failures": [
+              "Stateful tests"
+            ],
+            "text": "DETECTED (+1 other)"
+          }
+        },
+        {
+          "id": "F03-product-negative-price-accepted",
+          "category": "Input validation removed",
+          "operation": "POST /api/products",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F04-category-delete-manager-allowed",
+          "category": "Broken authorization",
+          "operation": "DELETE /api/categories/{category_id}",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [],
+            "text": "DETECTED"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F05-products-ignore-category-filter",
+          "category": "Business-logic and semantic testing",
+          "operation": "GET /api/products",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [
+              "POST /api/products"
+            ],
+            "text": "DETECTED (+1 other)"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        },
+        {
+          "id": "F06-product-delete-no-effect",
+          "category": "Stateful workflow testing",
+          "operation": "DELETE /api/products/{product_id}",
+          "apiguard": {
+            "detected": true,
+            "other_new_failures": [
+              "POST /api/products"
+            ],
+            "text": "DETECTED (+1 other)"
+          },
+          "schemathesis": {
+            "detected": false,
+            "other_new_failures": [],
+            "text": "missed"
+          }
+        }
+      ]
+    }
+  }
+}

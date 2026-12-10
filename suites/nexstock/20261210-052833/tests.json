@@ -1,0 +1,3538 @@
+[
+  {
+    "id": "categories-list-happy",
+    "type": "happy_path",
+    "description": "Admin lists all categories successfully",
+    "method": "GET",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-list-happy-manager",
+    "type": "happy_path",
+    "description": "Manager can list categories",
+    "method": "GET",
+    "path": "/api/categories",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-list-noauth",
+    "type": "authentication",
+    "description": "Listing categories without token returns 401",
+    "method": "GET",
+    "path": "/api/categories",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-happy",
+    "type": "happy_path",
+    "description": "Manager creates a new category with name and description",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Test Category Alpha",
+      "description": "Created by test"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      },
+      {
+        "path": "data.name",
+        "equals": "Test Category Alpha"
+      },
+      {
+        "path": "data.description",
+        "equals": "Created by test"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-create-noauth",
+    "type": "authentication",
+    "description": "Creating a category without token returns 401",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Anon Category"
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-missing-name",
+    "type": "schema_validation",
+    "description": "Creating a category without required name returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "description": "No name"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-wrong-type",
+    "type": "schema_validation",
+    "description": "Name given as an object returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": {
+        "x": 1
+      }
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-empty",
+    "type": "boundary_value",
+    "description": "Empty name (below minLength 1) returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": ""
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-min",
+    "type": "boundary_value",
+    "description": "Name of exactly 1 character is accepted",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Q"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Q"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-max",
+    "type": "boundary_value",
+    "description": "Name of exactly 100 characters is accepted",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-too-long",
+    "type": "boundary_value",
+    "description": "Name of 101 characters returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-desc-max",
+    "type": "boundary_value",
+    "description": "Description of exactly 255 characters is accepted",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Desc Max Category",
+      "description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.description",
+        "equals": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-create-desc-too-long",
+    "type": "boundary_value",
+    "description": "Description of 256 characters returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Desc Too Long",
+      "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-fuzz-huge-name",
+    "type": "fuzz",
+    "description": "Very long name of 10000 characters is rejected with 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-fuzz-null-name",
+    "type": "fuzz",
+    "description": "Null name is rejected with 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": null
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-fuzz-array-body",
+    "type": "fuzz",
+    "description": "JSON array body instead of object is rejected with 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": [
+      "Electronics"
+    ],
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-fuzz-number-name",
+    "type": "fuzz",
+    "description": "Numeric name is rejected with 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": 12345
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-workflow",
+    "type": "stateful_workflow",
+    "description": "Create a category, read it back by id and verify its fields",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Workflow Category",
+      "description": "Workflow desc"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Workflow Category"
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "manager",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data.name",
+            "equals": "Workflow Category"
+          },
+          {
+            "path": "data.description",
+            "equals": "Workflow desc"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "categories-get-happy",
+    "type": "happy_path",
+    "description": "Get category 1 returns Electronics",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "manager",
+    "path_params": {
+      "category_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.id",
+        "equals": 1
+      },
+      {
+        "path": "data.name",
+        "equals": "Electronics"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-get-happy-10",
+    "type": "happy_path",
+    "description": "Get category 10 returns Consumables",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "10"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.id",
+        "equals": 10
+      },
+      {
+        "path": "data.name",
+        "equals": "Consumables"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-get-noauth",
+    "type": "authentication",
+    "description": "Getting a category without token returns 401",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "anonymous",
+    "path_params": {
+      "category_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-get-not-found",
+    "type": "boundary_value",
+    "description": "Category 11 (just past last id) returns 404",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "11"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-get-invalid-id",
+    "type": "schema_validation",
+    "description": "Non-integer category id returns 422",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "abc"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-get-fuzz-negative",
+    "type": "fuzz",
+    "description": "Negative category id returns 404",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "-1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-get-fuzz-float",
+    "type": "fuzz",
+    "description": "Float category id returns 422",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "1.5"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-happy",
+    "type": "happy_path",
+    "description": "Manager updates name and description of category 4",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "manager",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Office Supplies Updated",
+      "description": "Updated description"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.id",
+        "equals": 4
+      },
+      {
+        "path": "data.name",
+        "equals": "Office Supplies Updated"
+      },
+      {
+        "path": "data.description",
+        "equals": "Updated description"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-update-noauth",
+    "type": "authentication",
+    "description": "Updating a category without token returns 401",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "anonymous",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Anon Update"
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-not-found",
+    "type": "happy_path",
+    "description": "Updating nonexistent category 999 returns 404",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "999"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Ghost Category"
+    },
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-invalid-id",
+    "type": "schema_validation",
+    "description": "Non-integer category id on update returns 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "xyz"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Whatever"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-name-wrong-type",
+    "type": "schema_validation",
+    "description": "Name given as a list on update returns 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "name": [
+        "a",
+        "b"
+      ]
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-name-empty",
+    "type": "boundary_value",
+    "description": "Empty name on update returns 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "name": ""
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-name-max",
+    "type": "boundary_value",
+    "description": "Name of exactly 100 characters on update is accepted",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-update-name-too-long",
+    "type": "boundary_value",
+    "description": "Name of 101 characters on update returns 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "name": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-desc-too-long",
+    "type": "boundary_value",
+    "description": "Description of 256 characters on update returns 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-fuzz-string-body",
+    "type": "fuzz",
+    "description": "Plain string body on update is rejected with 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": "just a string",
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-fuzz-bool-desc",
+    "type": "fuzz",
+    "description": "Boolean description on update is rejected with 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "description": {
+        "nested": true
+      }
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-workflow",
+    "type": "stateful_workflow",
+    "description": "Update category 5 then read it back and verify the new values",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "5"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Safety Gear",
+      "description": "Renamed in workflow"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Safety Gear"
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "manager",
+        "path_params": {
+          "category_id": "5"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data.id",
+            "equals": 5
+          },
+          {
+            "path": "data.name",
+            "equals": "Safety Gear"
+          },
+          {
+            "path": "data.description",
+            "equals": "Renamed in workflow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "categories-delete-happy",
+    "type": "happy_path",
+    "description": "Admin deletes category 10",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "10"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-noauth",
+    "type": "authentication",
+    "description": "Deleting a category without token returns 401",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "anonymous",
+    "path_params": {
+      "category_id": "10"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-manager-forbidden",
+    "type": "authorization",
+    "description": "Manager cannot delete a category and gets 403",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "manager",
+    "path_params": {
+      "category_id": "10"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 403,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-not-found",
+    "type": "boundary_value",
+    "description": "Deleting category 11 (just past last id) returns 404",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "11"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-invalid-id",
+    "type": "schema_validation",
+    "description": "Non-integer category id on delete returns 422",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "one"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-fuzz-sql",
+    "type": "fuzz",
+    "description": "SQL-injection-like category id on delete returns 422",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "1 OR 1=1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-workflow",
+    "type": "stateful_workflow",
+    "description": "Create a category, delete it as admin, then reading it returns 404",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Temporary Category"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Temporary Category"
+      }
+    ],
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 404,
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": "categories-delete-seed-workflow",
+    "type": "stateful_workflow",
+    "description": "Delete seeded category 9, then reading it returns 404",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "9"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "manager",
+        "path_params": {
+          "category_id": "9"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 404,
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": "products-list-happy",
+    "type": "happy_path",
+    "description": "Admin lists all products successfully",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-list-filter-category",
+    "type": "happy_path",
+    "description": "Filtering by category_id=1 returns only category 1 products",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "category_id": "1"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      },
+      {
+        "path": "data[*].category_id",
+        "equals": 1
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-list-filter-category-5",
+    "type": "happy_path",
+    "description": "Filtering by category_id=5 returns only category 5 products",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "category_id": "5"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data[*].category_id",
+        "equals": 5
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-list-noauth",
+    "type": "authentication",
+    "description": "Listing products without a token is rejected",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-list-invalid-category-type",
+    "type": "schema_validation",
+    "description": "Non-integer category_id query is rejected",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "category_id": "abc"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-list-fuzz-injection",
+    "type": "fuzz",
+    "description": "SQL-injection-like category_id is rejected",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "category_id": "1 OR 1=1"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-happy",
+    "type": "happy_path",
+    "description": "Manager creates a valid product",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "TEST-001",
+      "name": "Test Product",
+      "description": "A test product",
+      "category_id": 1,
+      "unit_price": 19.99,
+      "minimum_quantity": 5,
+      "maximum_quantity": 100
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      },
+      {
+        "path": "data.sku",
+        "equals": "TEST-001"
+      },
+      {
+        "path": "data.name",
+        "equals": "Test Product"
+      },
+      {
+        "path": "data.category_id",
+        "equals": 1
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-noauth",
+    "type": "authentication",
+    "description": "Creating a product without a token is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "TEST-002",
+      "name": "Anon Product",
+      "category_id": 1,
+      "unit_price": 5.0
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-missing-sku",
+    "type": "schema_validation",
+    "description": "Missing required sku is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "No Sku",
+      "category_id": 1,
+      "unit_price": 5.0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-missing-unit-price",
+    "type": "schema_validation",
+    "description": "Missing required unit_price is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "TEST-003",
+      "name": "No Price",
+      "category_id": 1
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-category-wrong-type",
+    "type": "schema_validation",
+    "description": "String category_id is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "TEST-004",
+      "name": "Bad Cat",
+      "category_id": "abc",
+      "unit_price": 5.0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-sku-min",
+    "type": "boundary_value",
+    "description": "SKU of exactly 3 characters is accepted",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "ABC",
+      "name": "Min Sku",
+      "category_id": 2,
+      "unit_price": 1.5
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "ABC"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-sku-too-short",
+    "type": "boundary_value",
+    "description": "SKU of 2 characters is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "AB",
+      "name": "Short Sku",
+      "category_id": 2,
+      "unit_price": 1.5
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-sku-max",
+    "type": "boundary_value",
+    "description": "SKU of exactly 50 characters is accepted",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "name": "Max Sku",
+      "category_id": 2,
+      "unit_price": 1.5
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-sku-too-long",
+    "type": "boundary_value",
+    "description": "SKU of 51 characters is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "name": "Long Sku",
+      "category_id": 2,
+      "unit_price": 1.5
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-name-max",
+    "type": "boundary_value",
+    "description": "Name of exactly 100 characters is accepted",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "NAME-100",
+      "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "category_id": 3,
+      "unit_price": 2.0
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-name-too-long",
+    "type": "boundary_value",
+    "description": "Name of 101 characters is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "NAME-101",
+      "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "category_id": 3,
+      "unit_price": 2.0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-name-empty",
+    "type": "boundary_value",
+    "description": "Empty name is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "NAME-000",
+      "name": "",
+      "category_id": 3,
+      "unit_price": 2.0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-price-zero",
+    "type": "boundary_value",
+    "description": "unit_price of 0 is rejected (must be greater than zero)",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "PRICE-000",
+      "name": "Zero Price",
+      "category_id": 4,
+      "unit_price": 0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-price-min-positive",
+    "type": "boundary_value",
+    "description": "unit_price of 0.01 is accepted",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "PRICE-001",
+      "name": "Cheap Product",
+      "category_id": 4,
+      "unit_price": 0.01
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "PRICE-001"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-min-qty-negative",
+    "type": "boundary_value",
+    "description": "Negative minimum_quantity is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "QTY-001",
+      "name": "Neg Qty",
+      "category_id": 4,
+      "unit_price": 3.0,
+      "minimum_quantity": -1
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-max-qty-negative",
+    "type": "boundary_value",
+    "description": "Negative maximum_quantity is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "QTY-002",
+      "name": "Neg Max Qty",
+      "category_id": 4,
+      "unit_price": 3.0,
+      "maximum_quantity": -1
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-description-too-long",
+    "type": "boundary_value",
+    "description": "Description of 256 characters is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "DESC-256",
+      "name": "Long Desc",
+      "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "category_id": 4,
+      "unit_price": 3.0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-description-max",
+    "type": "boundary_value",
+    "description": "Description of 255 characters is accepted",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "DESC-255",
+      "name": "Max Desc",
+      "description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "category_id": 4,
+      "unit_price": 3.0
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.description",
+        "equals": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-fuzz-null-name",
+    "type": "fuzz",
+    "description": "Null name is rejected without a crash",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "FUZZ-001",
+      "name": null,
+      "category_id": 1,
+      "unit_price": 5.0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-fuzz-wrong-types",
+    "type": "fuzz",
+    "description": "Array unit_price and object category_id are rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "FUZZ-002",
+      "name": "Fuzz",
+      "category_id": {
+        "id": 1
+      },
+      "unit_price": [
+        1,
+        2
+      ]
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-fuzz-huge-negative-price",
+    "type": "fuzz",
+    "description": "Huge negative unit_price is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "FUZZ-003",
+      "name": "Fuzz Neg",
+      "category_id": 1,
+      "unit_price": -99999999999999
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-workflow",
+    "type": "stateful_workflow",
+    "description": "Create a product, then read it back and verify its fields",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "FLOW-001",
+      "name": "Workflow Product",
+      "category_id": 6,
+      "unit_price": 12.5
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "FLOW-001"
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/{product_id}",
+        "role": "manager",
+        "path_params": {
+          "product_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data.name",
+            "equals": "Workflow Product"
+          },
+          {
+            "path": "data.sku",
+            "equals": "FLOW-001"
+          },
+          {
+            "path": "data.category_id",
+            "equals": 6
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "role": "manager",
+        "path_params": {},
+        "query_params": {
+          "category_id": "6"
+        },
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data[*].category_id",
+            "equals": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "products-get-happy",
+    "type": "happy_path",
+    "description": "Get product 1 returns its seeded details",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "manager",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      },
+      {
+        "path": "data.id",
+        "equals": 1
+      },
+      {
+        "path": "data.sku",
+        "equals": "ELEC-001"
+      },
+      {
+        "path": "data.name",
+        "equals": "Electronics Item 1"
+      },
+      {
+        "path": "data.category_id",
+        "equals": 1
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-get-noauth",
+    "type": "authentication",
+    "description": "Getting a product without a token is rejected",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "anonymous",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-get-not-found",
+    "type": "boundary_value",
+    "description": "Product 31 just past the seeded range returns 404",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "31"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-get-last",
+    "type": "boundary_value",
+    "description": "Product 30, the last seeded product, is returned",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "30"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.id",
+        "equals": 30
+      },
+      {
+        "path": "data.category_id",
+        "equals": 10
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-get-invalid-id",
+    "type": "schema_validation",
+    "description": "Non-integer product_id is rejected",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "abc"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-get-fuzz-negative",
+    "type": "fuzz",
+    "description": "Negative product_id returns 404 without a crash",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "-1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-get-fuzz-float",
+    "type": "fuzz",
+    "description": "Float product_id is rejected",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1.5"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-happy",
+    "type": "happy_path",
+    "description": "Manager updates product 1 name and price",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "manager",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Updated Electronics Item",
+      "unit_price": 29.99
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      },
+      {
+        "path": "data.id",
+        "equals": 1
+      },
+      {
+        "path": "data.name",
+        "equals": "Updated Electronics Item"
+      },
+      {
+        "path": "data.sku",
+        "equals": "ELEC-001"
+      },
+      {
+        "path": "data.category_id",
+        "equals": 1
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-update-noauth",
+    "type": "authentication",
+    "description": "Updating a product without a token is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "anonymous",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Anon Update"
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-not-found",
+    "type": "happy_path",
+    "description": "Updating non-existent product 31 returns 404",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "31"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Ghost"
+    },
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-invalid-id",
+    "type": "schema_validation",
+    "description": "Non-integer product_id on update is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "abc"
+    },
+    "query_params": {},
+    "body": {
+      "name": "X"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-sku-too-short",
+    "type": "boundary_value",
+    "description": "Updating SKU to 2 characters is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "sku": "AB"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-category-wrong-type",
+    "type": "schema_validation",
+    "description": "String category_id on update is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "category_id": "abc"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-price-zero",
+    "type": "boundary_value",
+    "description": "Updating unit_price to 0 is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "unit_price": 0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-name-max",
+    "type": "boundary_value",
+    "description": "Updating name to 100 characters is accepted",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "2"
+    },
+    "query_params": {},
+    "body": {
+      "name": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-update-name-too-long",
+    "type": "boundary_value",
+    "description": "Updating name to 101 characters is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "2"
+    },
+    "query_params": {},
+    "body": {
+      "name": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-min-qty-negative",
+    "type": "boundary_value",
+    "description": "Updating minimum_quantity to -1 is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "minimum_quantity": -1
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-fuzz-wrong-types",
+    "type": "fuzz",
+    "description": "Array name and boolean min quantity are rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "name": [
+        "a",
+        "b"
+      ],
+      "minimum_quantity": "lots"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-workflow",
+    "type": "stateful_workflow",
+    "description": "Update product 5 then read it back and verify the change persisted",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "manager",
+    "path_params": {
+      "product_id": "5"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Renamed Product Five",
+      "category_id": 3
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Renamed Product Five"
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/{product_id}",
+        "role": "manager",
+        "path_params": {
+          "product_id": "5"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data.id",
+            "equals": 5
+          },
+          {
+            "path": "data.name",
+            "equals": "Renamed Product Five"
+          },
+          {
+            "path": "data.category_id",
+            "equals": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "products-delete-happy",
+    "type": "happy_path",
+    "description": "Admin deletes product 3",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "3"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-delete-noauth",
+    "type": "authentication",
+    "description": "Deleting a product without a token is rejected",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "anonymous",
+    "path_params": {
+      "product_id": "3"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-delete-manager-forbidden",
+    "type": "authorization",
+    "description": "Manager cannot delete a product",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "manager",
+    "path_params": {
+      "product_id": "3"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 403,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-delete-not-found",
+    "type": "boundary_value",
+    "description": "Deleting product 31 returns 404",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "31"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-delete-invalid-id",
+    "type": "schema_validation",
+    "description": "Non-integer product_id on delete is rejected",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "abc"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-delete-fuzz-huge-id",
+    "type": "fuzz",
+    "description": "Very long non-numeric product_id is rejected",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "{{repeat:9x:100}}"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-delete-workflow",
+    "type": "stateful_workflow",
+    "description": "Create a product, delete it as admin, then confirm it returns 404",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "DEL-001",
+      "name": "To Be Deleted",
+      "category_id": 7,
+      "unit_price": 4.25
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "DEL-001"
+      }
+    ],
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/products/{product_id}",
+        "role": "admin",
+        "path_params": {
+          "product_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/{product_id}",
+        "role": "admin",
+        "path_params": {
+          "product_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 404,
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": "products-gap-delete-stateful-001",
+    "type": "stateful_workflow",
+    "description": "Admin deletes product 30, then reading product 30 again returns 404",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "30"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/{product_id}",
+        "role": "admin",
+        "path_params": {
+          "product_id": "30"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 404,
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": "inventory-get-happy",
+    "type": "happy_path",
+    "description": "Admin lists all inventory records",
+    "method": "GET",
+    "path": "/api/inventory",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-get-happy-manager",
+    "type": "happy_path",
+    "description": "Manager can list inventory records",
+    "method": "GET",
+    "path": "/api/inventory",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-get-auth",
+    "type": "authentication",
+    "description": "Listing inventory without a token is rejected",
+    "method": "GET",
+    "path": "/api/inventory",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-movements-happy",
+    "type": "happy_path",
+    "description": "Admin lists all stock movements",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-movements-filter-product",
+    "type": "happy_path",
+    "description": "Filtering movements by product_id returns only that product's movements",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "product_id": "1"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      },
+      {
+        "path": "data[*].product_id",
+        "equals": 1
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-movements-filter-type",
+    "type": "happy_path",
+    "description": "Filtering movements by type IN succeeds",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "type": "IN"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-movements-filter-dates",
+    "type": "happy_path",
+    "description": "Filtering movements by a date range succeeds",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "2000-01-01",
+      "to_date": "2100-12-31",
+      "type": "OUT"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-movements-auth",
+    "type": "authentication",
+    "description": "Listing movements without a token is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-movements-invalid-type",
+    "type": "schema_validation",
+    "description": "Movement type outside the IN/OUT enum is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "type": "TRANSFER"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-movements-invalid-date",
+    "type": "schema_validation",
+    "description": "Malformed from_date is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "not-a-date"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-movements-invalid-product-id",
+    "type": "schema_validation",
+    "description": "Non-integer product_id filter is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "product_id": "abc"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-movements-fuzz-date",
+    "type": "fuzz",
+    "description": "Impossible calendar date in to_date is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "to_date": "2024-13-45"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-movements-fuzz-type-lowercase",
+    "type": "fuzz",
+    "description": "Lowercase or injected type value is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "type": "in' OR '1'='1"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-detail-happy",
+    "type": "happy_path",
+    "description": "Admin reads the inventory detail of product 1",
+    "method": "GET",
+    "path": "/api/inventory/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-detail-not-found",
+    "type": "happy_path",
+    "description": "Inventory detail of a nonexistent product returns 404",
+    "method": "GET",
+    "path": "/api/inventory/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "999"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-detail-auth",
+    "type": "authentication",
+    "description": "Reading inventory detail without a token is rejected",
+    "method": "GET",
+    "path": "/api/inventory/{product_id}",
+    "role": "anonymous",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-detail-invalid-id",
+    "type": "schema_validation",
+    "description": "Non-integer product_id in path is rejected",
+    "method": "GET",
+    "path": "/api/inventory/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "abc"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-detail-fuzz-float",
+    "type": "fuzz",
+    "description": "Fractional product_id in path is rejected",
+    "method": "GET",
+    "path": "/api/inventory/{product_id}",
+    "role": "manager",
+    "path_params": {
+      "product_id": "1.5"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-happy",
+    "type": "happy_path",
+    "description": "Admin stocks in 10 units of product 1",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 10,
+      "remarks": "Supplier delivery"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-happy-manager",
+    "type": "happy_path",
+    "description": "Manager stocks in without remarks",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 6,
+      "quantity": 5
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-auth",
+    "type": "authentication",
+    "description": "Stock in without a token is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 10
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-missing-quantity",
+    "type": "schema_validation",
+    "description": "Stock in without quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-missing-product",
+    "type": "schema_validation",
+    "description": "Stock in without product_id is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "quantity": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-quantity-string",
+    "type": "schema_validation",
+    "description": "Non-numeric quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": "ten"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-quantity-zero",
+    "type": "boundary_value",
+    "description": "Quantity 0 is rejected (must be > 0)",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-quantity-one",
+    "type": "boundary_value",
+    "description": "Quantity 1 is the smallest accepted value",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 1
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-remarks-255",
+    "type": "boundary_value",
+    "description": "Remarks of exactly 255 characters are accepted",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 2,
+      "remarks": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-remarks-256",
+    "type": "boundary_value",
+    "description": "Remarks of 256 characters are rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 2,
+      "remarks": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-fuzz-negative",
+    "type": "fuzz",
+    "description": "Negative quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": -1000000
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-fuzz-null",
+    "type": "fuzz",
+    "description": "Null quantity and product_id are rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": null,
+      "quantity": null
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-fuzz-array-body",
+    "type": "fuzz",
+    "description": "A JSON array body instead of an object is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": [
+      1,
+      10
+    ],
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-fuzz-long-remarks",
+    "type": "fuzz",
+    "description": "Very long unicode remarks are rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 3,
+      "remarks": "\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockin-workflow",
+    "type": "stateful_workflow",
+    "description": "Stock in product 1, then read its inventory detail and IN movements",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 25,
+      "remarks": "Workflow stock in"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/inventory/{product_id}",
+        "role": "admin",
+        "path_params": {
+          "product_id": "1"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory/movements",
+        "role": "admin",
+        "path_params": {},
+        "query_params": {
+          "product_id": "1",
+          "type": "IN"
+        },
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          },
+          {
+            "path": "data[*].product_id",
+            "equals": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inventory-stockout-happy",
+    "type": "happy_path",
+    "description": "Admin stocks out 10 units of product 1",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 10,
+      "remarks": "Customer order"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-happy-manager",
+    "type": "happy_path",
+    "description": "Manager stocks out without remarks",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 5
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-auth",
+    "type": "authentication",
+    "description": "Stock out without a token is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 10
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-missing-product",
+    "type": "schema_validation",
+    "description": "Stock out without product_id is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "quantity": 5
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-missing-quantity",
+    "type": "schema_validation",
+    "description": "Stock out without quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-product-string",
+    "type": "schema_validation",
+    "description": "Non-integer product_id is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": "ELEC-001",
+      "quantity": 5
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-quantity-zero",
+    "type": "boundary_value",
+    "description": "Quantity 0 is rejected (must be > 0)",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-quantity-one",
+    "type": "boundary_value",
+    "description": "Quantity 1 is the smallest accepted value",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 1
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-remarks-255",
+    "type": "boundary_value",
+    "description": "Remarks of exactly 255 characters are accepted",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 2,
+      "remarks": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-remarks-256",
+    "type": "boundary_value",
+    "description": "Remarks of 256 characters are rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 2,
+      "remarks": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-fuzz-float",
+    "type": "fuzz",
+    "description": "Fractional quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 2.5
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-fuzz-negative",
+    "type": "fuzz",
+    "description": "Huge negative quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": -99999999999
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-fuzz-object-quantity",
+    "type": "fuzz",
+    "description": "Object as quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": {
+        "value": 5
+      }
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-stockout-workflow",
+    "type": "stateful_workflow",
+    "description": "Stock out product 1, then read its inventory detail and OUT movements",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 20,
+      "remarks": "Workflow stock out"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/inventory/{product_id}",
+        "role": "admin",
+        "path_params": {
+          "product_id": "1"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory/movements",
+        "role": "manager",
+        "path_params": {},
+        "query_params": {
+          "product_id": "1",
+          "type": "OUT"
+        },
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          },
+          {
+            "path": "data[*].product_id",
+            "equals": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inventory-gap-movements-boundary-leap-day-valid",
+    "type": "boundary_value",
+    "description": "from_date on a valid leap day (2024-02-29) is accepted",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "2024-02-29"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-movements-boundary-non-leap-day-invalid",
+    "type": "boundary_value",
+    "description": "from_date of 2023-02-29, one day past the end of a non-leap February, is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "2023-02-29"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-movements-boundary-last-day-of-year-valid",
+    "type": "boundary_value",
+    "description": "to_date on the last valid day of the year (2024-12-31) is accepted",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "to_date": "2024-12-31"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-movements-boundary-month-13-invalid",
+    "type": "boundary_value",
+    "description": "to_date with month 13, one past the last valid month, is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "to_date": "2024-13-01"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-movements-boundary-day-32-invalid",
+    "type": "boundary_value",
+    "description": "from_date with day 32, one past the last valid day of the month, is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "2024-01-32"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-movements-boundary-first-product-id",
+    "type": "boundary_value",
+    "description": "product_id filter at the lowest existing product ID (1) is accepted",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "product_id": "1"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-movements-boundary-last-product-id",
+    "type": "boundary_value",
+    "description": "product_id filter at the highest existing product ID (30) is accepted",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "product_id": "30"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-movements-boundary-same-from-to-date",
+    "type": "boundary_value",
+    "description": "from_date equal to to_date (single-day range) is accepted",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "2024-06-15",
+      "to_date": "2024-06-15"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-happy-admin",
+    "type": "happy_path",
+    "description": "Admin logs in with valid credentials and receives a successful envelope",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{admin.email}}",
+      "password": "{{admin.password}}"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-happy-manager",
+    "type": "happy_path",
+    "description": "Manager logs in with valid credentials and receives a successful envelope",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{manager.email}}",
+      "password": "{{manager.password}}"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-missing-password",
+    "type": "schema_validation",
+    "description": "Login without the required password field is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{admin.email}}"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-missing-email",
+    "type": "schema_validation",
+    "description": "Login without the required email field is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "password": "{{admin.password}}"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-invalid-email-format",
+    "type": "schema_validation",
+    "description": "Login with an email lacking an @ sign is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "not-an-email",
+      "password": "password123"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-empty-body",
+    "type": "schema_validation",
+    "description": "Login with an empty JSON object is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {},
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-password-too-short",
+    "type": "boundary_value",
+    "description": "Password of 7 characters, one below minLength 8, is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{admin.email}}",
+      "password": "aaaaaaa"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-password-empty",
+    "type": "boundary_value",
+    "description": "Empty password string is below minLength and rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{admin.email}}",
+      "password": ""
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-fuzz-email-number",
+    "type": "fuzz",
+    "description": "Email sent as a number instead of a string is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": 12345,
+      "password": "password123"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-fuzz-null-fields",
+    "type": "fuzz",
+    "description": "Null email and password are rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": null,
+      "password": null
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-fuzz-array-body",
+    "type": "fuzz",
+    "description": "A JSON array instead of an object is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": [
+      "{{admin.email}}",
+      "{{admin.password}}"
+    ],
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-fuzz-long-email",
+    "type": "fuzz",
+    "description": "An email with an overly long local part is rejected with 422 without a crash",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@example.com",
+      "password": "password123"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-fuzz-password-object",
+    "type": "fuzz",
+    "description": "Password sent as an object is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{admin.email}}",
+      "password": {
+        "value": "password123"
+      }
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-me-happy-admin",
+    "type": "happy_path",
+    "description": "Admin retrieves their own profile successfully",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "authentication-me-happy-manager",
+    "type": "happy_path",
+    "description": "Manager retrieves their own profile successfully",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "authentication-me-no-token",
+    "type": "authentication",
+    "description": "Requesting the current user profile without a token returns 401",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  }
+]
