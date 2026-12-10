@@ -1,0 +1,3587 @@
+[
+  {
+    "id": "categories-list-happy",
+    "type": "happy_path",
+    "description": "Admin lists categories successfully",
+    "method": "GET",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-list-happy-manager",
+    "type": "happy_path",
+    "description": "Manager can list categories",
+    "method": "GET",
+    "path": "/api/categories",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-list-auth",
+    "type": "authentication",
+    "description": "Listing categories without token returns 401",
+    "method": "GET",
+    "path": "/api/categories",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-happy",
+    "type": "happy_path",
+    "description": "Manager creates a new category",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Test Category",
+      "description": "Created by test"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Test Category"
+      },
+      {
+        "path": "data.description",
+        "equals": "Created by test"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-create-auth",
+    "type": "authentication",
+    "description": "Creating category without token returns 401",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Anon Category"
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-missing-name",
+    "type": "schema_validation",
+    "description": "Create without required name returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "description": "No name"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-wrong-type",
+    "type": "schema_validation",
+    "description": "Create with integer name returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": 12345
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-null",
+    "type": "schema_validation",
+    "description": "Create with null name returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": null
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-empty",
+    "type": "boundary_value",
+    "description": "Create with empty name (below minLength 1) returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": ""
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-min",
+    "type": "boundary_value",
+    "description": "Create with 1-character name succeeds",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Z"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Z"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-max",
+    "type": "boundary_value",
+    "description": "Create with 100-character name succeeds",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-create-name-over-max",
+    "type": "boundary_value",
+    "description": "Create with 101-character name returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-desc-max",
+    "type": "boundary_value",
+    "description": "Create with 255-character description succeeds",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Desc Max Category",
+      "description": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.description",
+        "equals": "ddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-create-desc-over-max",
+    "type": "boundary_value",
+    "description": "Create with 256-character description returns 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Desc Over Category",
+      "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-fuzz-long-name",
+    "type": "fuzz",
+    "description": "Create with a 10000-character name is rejected with 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-fuzz-array-name",
+    "type": "fuzz",
+    "description": "Create with array as name is rejected with 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": [
+        "a",
+        "b"
+      ],
+      "description": {
+        "x": 1
+      }
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-fuzz-body-array",
+    "type": "fuzz",
+    "description": "Create with a JSON array body is rejected with 422",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": [
+      1,
+      2,
+      3
+    ],
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-create-workflow",
+    "type": "stateful_workflow",
+    "description": "Create a category then read it back by id",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Workflow Category",
+      "description": "Workflow desc"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Workflow Category"
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "manager",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data.name",
+            "equals": "Workflow Category"
+          },
+          {
+            "path": "data.description",
+            "equals": "Workflow desc"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "categories-get-happy",
+    "type": "happy_path",
+    "description": "Get category 1 returns Electronics",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "manager",
+    "path_params": {
+      "category_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.id",
+        "equals": 1
+      },
+      {
+        "path": "data.name",
+        "equals": "Electronics"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-get-happy-last",
+    "type": "boundary_value",
+    "description": "Get category 10 (highest existing id) returns Consumables",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "10"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Consumables"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-get-not-found",
+    "type": "boundary_value",
+    "description": "Get category 11 (just past existing ids) returns 404",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "11"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-get-auth",
+    "type": "authentication",
+    "description": "Get category without token returns 401",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "anonymous",
+    "path_params": {
+      "category_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-get-invalid-id",
+    "type": "schema_validation",
+    "description": "Get category with non-integer id returns 422",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "abc"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-get-fuzz-negative",
+    "type": "fuzz",
+    "description": "Get category with negative id returns 404",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "-1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-get-fuzz-float",
+    "type": "fuzz",
+    "description": "Get category with float id returns 422",
+    "method": "GET",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "1.5"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-happy",
+    "type": "happy_path",
+    "description": "Manager updates category 2 name and description",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "manager",
+    "path_params": {
+      "category_id": "2"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Raw Materials Updated",
+      "description": "Updated desc"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.id",
+        "equals": 2
+      },
+      {
+        "path": "data.name",
+        "equals": "Raw Materials Updated"
+      },
+      {
+        "path": "data.description",
+        "equals": "Updated desc"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-update-auth",
+    "type": "authentication",
+    "description": "Update category without token returns 401",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "anonymous",
+    "path_params": {
+      "category_id": "2"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Anon Update"
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-not-found",
+    "type": "happy_path",
+    "description": "Update nonexistent category 999 returns 404",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "999"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Ghost"
+    },
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-name-wrong-type",
+    "type": "schema_validation",
+    "description": "Update with integer name returns 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "3"
+    },
+    "query_params": {},
+    "body": {
+      "name": 42
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-invalid-id",
+    "type": "schema_validation",
+    "description": "Update with non-integer id returns 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "xyz"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Whatever"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-name-empty",
+    "type": "boundary_value",
+    "description": "Update with empty name returns 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "3"
+    },
+    "query_params": {},
+    "body": {
+      "name": ""
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-name-max",
+    "type": "boundary_value",
+    "description": "Update with 100-character name succeeds",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "3"
+    },
+    "query_params": {},
+    "body": {
+      "name": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-update-name-over-max",
+    "type": "boundary_value",
+    "description": "Update with 101-character name returns 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "3"
+    },
+    "query_params": {},
+    "body": {
+      "name": "uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-desc-over-max",
+    "type": "boundary_value",
+    "description": "Update with 256-character description returns 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "3"
+    },
+    "query_params": {},
+    "body": {
+      "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-fuzz-object-desc",
+    "type": "fuzz",
+    "description": "Update with object as description is rejected with 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "description": {
+        "nested": true
+      }
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-fuzz-long",
+    "type": "fuzz",
+    "description": "Update with a 5000-character name is rejected with 422",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "name": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-update-workflow",
+    "type": "stateful_workflow",
+    "description": "Update category 4 then read it back and verify new values",
+    "method": "PUT",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "4"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Office Supplies Renamed",
+      "description": "Renamed by workflow"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Office Supplies Renamed"
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "manager",
+        "path_params": {
+          "category_id": "4"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data.name",
+            "equals": "Office Supplies Renamed"
+          },
+          {
+            "path": "data.description",
+            "equals": "Renamed by workflow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "categories-delete-happy",
+    "type": "happy_path",
+    "description": "Admin deletes category 10",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "10"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-auth",
+    "type": "authentication",
+    "description": "Delete category without token returns 401",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "anonymous",
+    "path_params": {
+      "category_id": "10"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-authz",
+    "type": "authorization",
+    "description": "Manager cannot delete a category (403)",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "manager",
+    "path_params": {
+      "category_id": "10"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 403,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-not-found",
+    "type": "boundary_value",
+    "description": "Admin deleting nonexistent category 11 returns 404",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "11"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-invalid-id",
+    "type": "schema_validation",
+    "description": "Delete with non-integer id returns 422",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "one"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-delete-workflow",
+    "type": "stateful_workflow",
+    "description": "Create a category, delete it as admin, then reading it returns 404",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "To Be Deleted",
+      "description": "Temporary"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "To Be Deleted"
+      }
+    ],
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 404,
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": "categories-gap-fuzz-delete-non-integer-id",
+    "type": "fuzz",
+    "description": "Admin deleting a category with a non-integer string ID is rejected with 422",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "abc'; DROP TABLE categories;--"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-gap-fuzz-delete-float-id",
+    "type": "fuzz",
+    "description": "Admin deleting a category with a decimal ID is rejected with 422",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "1.5"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-gap-fuzz-delete-unicode-id",
+    "type": "fuzz",
+    "description": "Admin deleting a category with a unicode ID is rejected with 422",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "\u2603\u65e5\u672c"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-gap-fuzz-delete-negative-id",
+    "type": "fuzz",
+    "description": "Admin deleting a category with a negative ID that cannot exist gets 404",
+    "method": "DELETE",
+    "path": "/api/categories/{category_id}",
+    "role": "admin",
+    "path_params": {
+      "category_id": "-1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "categories-gap-stateful-create-delete-read",
+    "type": "stateful_workflow",
+    "description": "Admin creates a category, deletes it, then reading it returns 404 and deleting it again returns 404",
+    "method": "POST",
+    "path": "/api/categories",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "Temporary Delete Category",
+      "description": "Created to be deleted"
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Temporary Delete Category"
+      }
+    ],
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": []
+      },
+      {
+        "method": "GET",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 404,
+        "checks": []
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/categories/{category_id}",
+        "role": "admin",
+        "path_params": {
+          "category_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 404,
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": "products-list-happy-admin",
+    "type": "happy_path",
+    "description": "Admin lists all products and receives a success envelope",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-list-happy-filter-category",
+    "type": "happy_path",
+    "description": "Filtering by category_id=1 returns only products of category 1",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "category_id": "1"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      },
+      {
+        "path": "data[*].category_id",
+        "equals": 1
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-list-happy-filter-category-5",
+    "type": "happy_path",
+    "description": "Filtering by category_id=5 returns only products of category 5",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "category_id": "5"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data[*].category_id",
+        "equals": 5
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-list-auth-anonymous",
+    "type": "authentication",
+    "description": "Listing products without a token is rejected",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-list-schema-category-not-int",
+    "type": "schema_validation",
+    "description": "Non-integer category_id query parameter is rejected",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "category_id": "abc"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-list-fuzz-category-float",
+    "type": "fuzz",
+    "description": "Decimal category_id query parameter is rejected",
+    "method": "GET",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "category_id": "1.5"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-happy-admin",
+    "type": "happy_path",
+    "description": "Admin creates a product with valid fields",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "TEST-001",
+      "name": "Test Product",
+      "description": "A test product",
+      "category_id": 1,
+      "unit_price": 19.99,
+      "minimum_quantity": 5,
+      "maximum_quantity": 100
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      },
+      {
+        "path": "data.sku",
+        "equals": "TEST-001"
+      },
+      {
+        "path": "data.name",
+        "equals": "Test Product"
+      },
+      {
+        "path": "data.category_id",
+        "equals": 1
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-happy-manager",
+    "type": "happy_path",
+    "description": "Manager creates a product with only required fields",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "MGR-001",
+      "name": "Manager Product",
+      "category_id": 3,
+      "unit_price": 5.5
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "MGR-001"
+      },
+      {
+        "path": "data.category_id",
+        "equals": 3
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-auth-anonymous",
+    "type": "authentication",
+    "description": "Creating a product without a token is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "ANON-001",
+      "name": "Anon Product",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-schema-missing-sku",
+    "type": "schema_validation",
+    "description": "Missing required sku is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "name": "No Sku",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-schema-missing-name",
+    "type": "schema_validation",
+    "description": "Missing required name is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "NONAME-001",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-schema-category-wrong-type",
+    "type": "schema_validation",
+    "description": "String category_id is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "TYPE-001",
+      "name": "Bad Type",
+      "category_id": "abc",
+      "unit_price": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-schema-negative-min-qty",
+    "type": "schema_validation",
+    "description": "Negative minimum_quantity is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "NEG-001",
+      "name": "Negative Min",
+      "category_id": 1,
+      "unit_price": 10,
+      "minimum_quantity": -1
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-boundary-sku-min",
+    "type": "boundary_value",
+    "description": "SKU of exactly 3 characters is accepted",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "ABC",
+      "name": "Short Sku",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "ABC"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-boundary-sku-too-short",
+    "type": "boundary_value",
+    "description": "SKU of 2 characters is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "AB",
+      "name": "Too Short Sku",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-boundary-sku-max",
+    "type": "boundary_value",
+    "description": "SKU of exactly 50 characters is accepted",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+      "name": "Long Sku",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-boundary-sku-too-long",
+    "type": "boundary_value",
+    "description": "SKU of 51 characters is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "QQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQQ",
+      "name": "Too Long Sku",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-boundary-name-max",
+    "type": "boundary_value",
+    "description": "Name of exactly 100 characters is accepted",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "NAME-100",
+      "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-boundary-name-too-long",
+    "type": "boundary_value",
+    "description": "Name of 101 characters is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "NAME-101",
+      "name": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-boundary-name-empty",
+    "type": "boundary_value",
+    "description": "Empty name is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "EMPTY-001",
+      "name": "",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-boundary-description-too-long",
+    "type": "boundary_value",
+    "description": "Description of 256 characters is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "DESC-256",
+      "name": "Long Desc",
+      "description": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-boundary-price-zero",
+    "type": "boundary_value",
+    "description": "Unit price of 0 is rejected (must be greater than zero)",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "PRICE-000",
+      "name": "Zero Price",
+      "category_id": 1,
+      "unit_price": 0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-boundary-price-small",
+    "type": "boundary_value",
+    "description": "Unit price of 0.01 is accepted",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "PRICE-001",
+      "name": "Cheap Item",
+      "category_id": 1,
+      "unit_price": 0.01
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "PRICE-001"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-create-fuzz-null-sku",
+    "type": "fuzz",
+    "description": "Null sku is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": null,
+      "name": "Null Sku",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-fuzz-array-body",
+    "type": "fuzz",
+    "description": "A JSON array instead of an object is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": [
+      1,
+      2,
+      3
+    ],
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-fuzz-huge-unicode-name",
+    "type": "fuzz",
+    "description": "Very long unicode name is rejected",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "UNI-001",
+      "name": "\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9\u00e9",
+      "category_id": 1,
+      "unit_price": 10
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-create-stateful-read-back",
+    "type": "stateful_workflow",
+    "description": "Create a product and read it back by id",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "FLOW-001",
+      "name": "Workflow Product",
+      "category_id": 2,
+      "unit_price": 12.5,
+      "minimum_quantity": 1,
+      "maximum_quantity": 50
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "FLOW-001"
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/{product_id}",
+        "role": "admin",
+        "path_params": {
+          "product_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data.sku",
+            "equals": "FLOW-001"
+          },
+          {
+            "path": "data.name",
+            "equals": "Workflow Product"
+          },
+          {
+            "path": "data.category_id",
+            "equals": 2
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "role": "admin",
+        "path_params": {},
+        "query_params": {
+          "category_id": "2"
+        },
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data[*].category_id",
+            "equals": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "products-get-happy-product-1",
+    "type": "happy_path",
+    "description": "Get product 1 returns ELEC-001 in category 1",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      },
+      {
+        "path": "data.id",
+        "equals": 1
+      },
+      {
+        "path": "data.sku",
+        "equals": "ELEC-001"
+      },
+      {
+        "path": "data.name",
+        "equals": "Electronics Item 1"
+      },
+      {
+        "path": "data.category_id",
+        "equals": 1
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-get-happy-manager",
+    "type": "happy_path",
+    "description": "Manager can read product 1",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "manager",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "ELEC-001"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-get-not-found",
+    "type": "happy_path",
+    "description": "Nonexistent product 999 returns 404",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "999"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-get-auth-anonymous",
+    "type": "authentication",
+    "description": "Reading a product without a token is rejected",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "anonymous",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-get-schema-id-not-int",
+    "type": "schema_validation",
+    "description": "Non-integer product_id is rejected",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "abc"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-get-fuzz-negative-id",
+    "type": "fuzz",
+    "description": "Negative product_id names no product and returns 404",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "-1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-get-boundary-last-id",
+    "type": "boundary_value",
+    "description": "Product 30, the highest seeded id, exists",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "30"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.id",
+        "equals": 30
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-get-boundary-past-last-id",
+    "type": "boundary_value",
+    "description": "Product 31 does not exist",
+    "method": "GET",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "31"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-happy-admin",
+    "type": "happy_path",
+    "description": "Admin updates product 1 name; SKU unchanged",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Updated Electronics Item"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      },
+      {
+        "path": "data.id",
+        "equals": 1
+      },
+      {
+        "path": "data.name",
+        "equals": "Updated Electronics Item"
+      },
+      {
+        "path": "data.sku",
+        "equals": "ELEC-001"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-update-happy-manager",
+    "type": "happy_path",
+    "description": "Manager updates product 2 description",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "manager",
+    "path_params": {
+      "product_id": "2"
+    },
+    "query_params": {},
+    "body": {
+      "description": "Manager updated description"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.id",
+        "equals": 2
+      },
+      {
+        "path": "data.description",
+        "equals": "Manager updated description"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-update-not-found",
+    "type": "happy_path",
+    "description": "Updating nonexistent product 999 returns 404",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "999"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Ghost"
+    },
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-auth-anonymous",
+    "type": "authentication",
+    "description": "Updating a product without a token is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "anonymous",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Anon Update"
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-schema-category-wrong-type",
+    "type": "schema_validation",
+    "description": "String category_id in update is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "category_id": "abc"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-schema-negative-max-qty",
+    "type": "schema_validation",
+    "description": "Negative maximum_quantity in update is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "maximum_quantity": -5
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-schema-id-not-int",
+    "type": "schema_validation",
+    "description": "Non-integer product_id in update path is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "abc"
+    },
+    "query_params": {},
+    "body": {
+      "name": "X"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-boundary-name-max",
+    "type": "boundary_value",
+    "description": "Update name of exactly 100 characters is accepted",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "name": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-update-boundary-name-too-long",
+    "type": "boundary_value",
+    "description": "Update name of 101 characters is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "name": "mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-boundary-sku-too-short",
+    "type": "boundary_value",
+    "description": "Update SKU of 2 characters is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "sku": "AB"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-boundary-price-zero",
+    "type": "boundary_value",
+    "description": "Update unit price of 0 is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "unit_price": 0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-boundary-min-qty-zero",
+    "type": "boundary_value",
+    "description": "Update minimum_quantity of 0 is accepted",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "minimum_quantity": 0
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.minimum_quantity",
+        "equals": 0
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-update-fuzz-array-body",
+    "type": "fuzz",
+    "description": "A JSON array as update body is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": [
+      "name",
+      "x"
+    ],
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-fuzz-object-name",
+    "type": "fuzz",
+    "description": "An object as name value is rejected",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": {
+      "name": {
+        "nested": true
+      }
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-update-stateful-read-back",
+    "type": "stateful_workflow",
+    "description": "Update product 3 and read the change back",
+    "method": "PUT",
+    "path": "/api/products/{product_id}",
+    "role": "manager",
+    "path_params": {
+      "product_id": "3"
+    },
+    "query_params": {},
+    "body": {
+      "name": "Renamed Product Three",
+      "minimum_quantity": 10,
+      "maximum_quantity": 200
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "data.name",
+        "equals": "Renamed Product Three"
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/{product_id}",
+        "role": "manager",
+        "path_params": {
+          "product_id": "3"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "data.id",
+            "equals": 3
+          },
+          {
+            "path": "data.name",
+            "equals": "Renamed Product Three"
+          },
+          {
+            "path": "data.minimum_quantity",
+            "equals": 10
+          },
+          {
+            "path": "data.maximum_quantity",
+            "equals": 200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "products-delete-happy-admin",
+    "type": "happy_path",
+    "description": "Admin deletes product 30",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "30"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "products-delete-not-found",
+    "type": "happy_path",
+    "description": "Deleting nonexistent product 999 returns 404",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "999"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-delete-auth-anonymous",
+    "type": "authentication",
+    "description": "Deleting a product without a token is rejected",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "anonymous",
+    "path_params": {
+      "product_id": "30"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-delete-authz-manager",
+    "type": "authorization",
+    "description": "Manager is not allowed to delete a product",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "manager",
+    "path_params": {
+      "product_id": "30"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 403,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-delete-schema-id-not-int",
+    "type": "schema_validation",
+    "description": "Non-integer product_id in delete path is rejected",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "abc"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-delete-fuzz-float-id",
+    "type": "fuzz",
+    "description": "Decimal product_id in delete path is rejected",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1.5"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "products-delete-stateful-then-404",
+    "type": "stateful_workflow",
+    "description": "Delete product 29 then reading it returns 404",
+    "method": "DELETE",
+    "path": "/api/products/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "29"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/products/{product_id}",
+        "role": "admin",
+        "path_params": {
+          "product_id": "29"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 404,
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": "products-delete-stateful-create-delete",
+    "type": "stateful_workflow",
+    "description": "Create a product, delete it, then reading it returns 404",
+    "method": "POST",
+    "path": "/api/products",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "sku": "DEL-001",
+      "name": "To Be Deleted",
+      "category_id": 4,
+      "unit_price": 3.25
+    },
+    "expected_status": 201,
+    "checks": [
+      {
+        "path": "data.sku",
+        "equals": "DEL-001"
+      }
+    ],
+    "steps": [
+      {
+        "method": "DELETE",
+        "path": "/api/products/{product_id}",
+        "role": "admin",
+        "path_params": {
+          "product_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/{product_id}",
+        "role": "admin",
+        "path_params": {
+          "product_id": "{{r0.data.id}}"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 404,
+        "checks": []
+      }
+    ]
+  },
+  {
+    "id": "inventory-happy-list",
+    "type": "happy_path",
+    "description": "Admin lists all inventory records",
+    "method": "GET",
+    "path": "/api/inventory",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-happy-list-manager",
+    "type": "happy_path",
+    "description": "Manager can read inventory list",
+    "method": "GET",
+    "path": "/api/inventory",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-auth-list",
+    "type": "authentication",
+    "description": "Inventory list without token is rejected",
+    "method": "GET",
+    "path": "/api/inventory",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-happy-movements",
+    "type": "happy_path",
+    "description": "Admin lists all stock movements",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-happy-movements-filter-product",
+    "type": "happy_path",
+    "description": "Movements filtered by product_id 1 succeed",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "product_id": "1"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-happy-movements-filter-type",
+    "type": "happy_path",
+    "description": "Movements filtered by type OUT succeed",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "type": "OUT"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-happy-movements-filter-dates",
+    "type": "happy_path",
+    "description": "Movements filtered by a date range succeed",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "2020-01-01",
+      "to_date": "2030-12-31",
+      "type": "IN"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-auth-movements",
+    "type": "authentication",
+    "description": "Movements without token are rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-schema-movements-type",
+    "type": "schema_validation",
+    "description": "Invalid movement type enum value is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "type": "TRANSFER"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-schema-movements-date",
+    "type": "schema_validation",
+    "description": "Malformed from_date is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "31-12-2024"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-schema-movements-product-id",
+    "type": "schema_validation",
+    "description": "Non-integer product_id filter is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "product_id": "abc"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-fuzz-movements-to-date",
+    "type": "fuzz",
+    "description": "Impossible calendar date in to_date is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "to_date": "2024-02-30"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-fuzz-movements-type-unicode",
+    "type": "fuzz",
+    "description": "Unicode type filter is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "type": "\u00cfN\u2713"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-happy-detail",
+    "type": "happy_path",
+    "description": "Admin reads inventory detail of product 1",
+    "method": "GET",
+    "path": "/api/inventory/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-detail-not-found",
+    "type": "happy_path",
+    "description": "Inventory detail for nonexistent product 999 returns 404",
+    "method": "GET",
+    "path": "/api/inventory/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "999"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 404,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-auth-detail",
+    "type": "authentication",
+    "description": "Inventory detail without token is rejected",
+    "method": "GET",
+    "path": "/api/inventory/{product_id}",
+    "role": "anonymous",
+    "path_params": {
+      "product_id": "1"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-schema-detail-id",
+    "type": "schema_validation",
+    "description": "Non-integer product_id path is rejected",
+    "method": "GET",
+    "path": "/api/inventory/{product_id}",
+    "role": "admin",
+    "path_params": {
+      "product_id": "abc"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-fuzz-detail-float",
+    "type": "fuzz",
+    "description": "Fractional product_id path is rejected",
+    "method": "GET",
+    "path": "/api/inventory/{product_id}",
+    "role": "manager",
+    "path_params": {
+      "product_id": "1.5"
+    },
+    "query_params": {},
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-happy-stock-in",
+    "type": "happy_path",
+    "description": "Admin stocks in 10 units of product 1",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 10,
+      "remarks": "Supplier delivery"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-auth-stock-in",
+    "type": "authentication",
+    "description": "Stock in without token is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 10
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-schema-stock-in-missing-qty",
+    "type": "schema_validation",
+    "description": "Stock in without quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-schema-stock-in-missing-product",
+    "type": "schema_validation",
+    "description": "Stock in without product_id is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "quantity": 5
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-schema-stock-in-qty-type",
+    "type": "schema_validation",
+    "description": "Stock in with string quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": "ten"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-boundary-stock-in-qty-1",
+    "type": "boundary_value",
+    "description": "Stock in quantity 1 (smallest valid) succeeds",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 1
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-boundary-stock-in-qty-0",
+    "type": "boundary_value",
+    "description": "Stock in quantity 0 is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-boundary-stock-in-remarks-255",
+    "type": "boundary_value",
+    "description": "Stock in remarks of 255 chars succeeds",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 2,
+      "quantity": 3,
+      "remarks": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-boundary-stock-in-remarks-256",
+    "type": "boundary_value",
+    "description": "Stock in remarks of 256 chars is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 2,
+      "quantity": 3,
+      "remarks": "rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-fuzz-stock-in-negative",
+    "type": "fuzz",
+    "description": "Stock in negative quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": -100
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-fuzz-stock-in-null-product",
+    "type": "fuzz",
+    "description": "Stock in with null product_id is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": null,
+      "quantity": 5
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-fuzz-stock-in-array-body",
+    "type": "fuzz",
+    "description": "Stock in with array body is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": [
+      1,
+      10
+    ],
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-fuzz-stock-in-long-remarks",
+    "type": "fuzz",
+    "description": "Stock in with very long remarks is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 5,
+      "remarks": "\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc\u00fc"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-workflow-stock-in",
+    "type": "stateful_workflow",
+    "description": "Stock in product 1, then read its inventory detail and movements",
+    "method": "POST",
+    "path": "/api/inventory/stock-in",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 20,
+      "remarks": "Workflow stock in"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/inventory/{product_id}",
+        "role": "admin",
+        "path_params": {
+          "product_id": "1"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory/movements",
+        "role": "admin",
+        "path_params": {},
+        "query_params": {
+          "product_id": "1",
+          "type": "IN"
+        },
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inventory-happy-stock-out",
+    "type": "happy_path",
+    "description": "Admin stocks out 5 units of product 1",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 5,
+      "remarks": "Customer order"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-auth-stock-out",
+    "type": "authentication",
+    "description": "Stock out without token is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 5
+    },
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-schema-stock-out-missing-qty",
+    "type": "schema_validation",
+    "description": "Stock out without quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-schema-stock-out-product-type",
+    "type": "schema_validation",
+    "description": "Stock out with string product_id is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": "one",
+      "quantity": 5
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-boundary-stock-out-qty-1",
+    "type": "boundary_value",
+    "description": "Stock out quantity 1 (smallest valid) succeeds",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 1
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-boundary-stock-out-qty-0",
+    "type": "boundary_value",
+    "description": "Stock out quantity 0 is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 0
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-boundary-stock-out-remarks-255",
+    "type": "boundary_value",
+    "description": "Stock out remarks of 255 chars succeeds",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 2,
+      "remarks": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-boundary-stock-out-remarks-256",
+    "type": "boundary_value",
+    "description": "Stock out remarks of 256 chars is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 2,
+      "remarks": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-fuzz-stock-out-float",
+    "type": "fuzz",
+    "description": "Stock out fractional quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 2.5
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-fuzz-stock-out-negative",
+    "type": "fuzz",
+    "description": "Stock out hugely negative quantity is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": -999999999
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-fuzz-stock-out-object-remarks",
+    "type": "fuzz",
+    "description": "Stock out with object remarks is rejected",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 1,
+      "remarks": {
+        "note": "x"
+      }
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-workflow-stock-out",
+    "type": "stateful_workflow",
+    "description": "Stock out product 1, then read its inventory detail and OUT movements",
+    "method": "POST",
+    "path": "/api/inventory/stock-out",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "product_id": 1,
+      "quantity": 8,
+      "remarks": "Workflow stock out"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": [
+      {
+        "method": "GET",
+        "path": "/api/inventory/{product_id}",
+        "role": "manager",
+        "path_params": {
+          "product_id": "1"
+        },
+        "query_params": {},
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          }
+        ]
+      },
+      {
+        "method": "GET",
+        "path": "/api/inventory/movements",
+        "role": "manager",
+        "path_params": {},
+        "query_params": {
+          "product_id": "1",
+          "type": "OUT"
+        },
+        "body": null,
+        "expected_status": 200,
+        "checks": [
+          {
+            "path": "success",
+            "equals": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "inventory-gap-boundary-leap-day-valid",
+    "type": "boundary_value",
+    "description": "from_date on a valid leap day (2024-02-29) is accepted",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "2024-02-29"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-boundary-nonleap-feb29-invalid",
+    "type": "boundary_value",
+    "description": "from_date on Feb 29 of a non-leap year (2023-02-29) is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "2023-02-29"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-boundary-month-12-valid",
+    "type": "boundary_value",
+    "description": "to_date with the last valid month and day (2024-12-31) is accepted",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "to_date": "2024-12-31"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-boundary-month-13-invalid",
+    "type": "boundary_value",
+    "description": "to_date with month 13 (2024-13-01), just past the valid range, is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {
+      "to_date": "2024-13-01"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-boundary-day-32-invalid",
+    "type": "boundary_value",
+    "description": "from_date with day 32 (2024-01-32), just past the valid range, is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "from_date": "2024-01-32"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-boundary-type-lowercase-invalid",
+    "type": "boundary_value",
+    "description": "type filter outside the IN/OUT enum (lowercase 'in') is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "type": "in"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-boundary-product-id-max-existing",
+    "type": "boundary_value",
+    "description": "product_id filter at the highest existing product ID (30) is accepted",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "product_id": "30"
+    },
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "inventory-gap-boundary-product-id-decimal-invalid",
+    "type": "boundary_value",
+    "description": "product_id filter with a non-integer value (1.5) is rejected",
+    "method": "GET",
+    "path": "/api/inventory/movements",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {
+      "product_id": "1.5"
+    },
+    "body": null,
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-happy-admin",
+    "type": "happy_path",
+    "description": "Admin logs in with valid credentials and gets 200",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{admin.email}}",
+      "password": "{{admin.password}}"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-happy-manager",
+    "type": "happy_path",
+    "description": "Manager logs in with valid credentials and gets 200",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{manager.email}}",
+      "password": "{{manager.password}}"
+    },
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-missing-password",
+    "type": "schema_validation",
+    "description": "Login without the required password field returns 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{admin.email}}"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-missing-email",
+    "type": "schema_validation",
+    "description": "Login without the required email field returns 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "password": "{{admin.password}}"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-invalid-email-format",
+    "type": "schema_validation",
+    "description": "Login with a malformed email returns 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "not-an-email",
+      "password": "password123"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-empty-body",
+    "type": "schema_validation",
+    "description": "Login with an empty JSON object returns 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {},
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-password-too-short",
+    "type": "boundary_value",
+    "description": "Password of 7 characters, one below minLength 8, returns 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{admin.email}}",
+      "password": "aaaaaaa"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-password-empty",
+    "type": "boundary_value",
+    "description": "Empty password string returns 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "{{admin.email}}",
+      "password": ""
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-fuzz-wrong-types",
+    "type": "fuzz",
+    "description": "Email as number and password as null are rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": 12345,
+      "password": null
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-fuzz-long-email",
+    "type": "fuzz",
+    "description": "Extremely long invalid email string is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "password": "password123"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-fuzz-unicode-email",
+    "type": "fuzz",
+    "description": "Unicode/emoji garbage email without @ is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": {
+      "email": "\ud83d\ude00\ud83d\ude00\u00fcn\u00efc\u00f8d\u00e9",
+      "password": "password123"
+    },
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-login-fuzz-array-body",
+    "type": "fuzz",
+    "description": "JSON array instead of object body is rejected with 422",
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": [
+      "{{admin.email}}",
+      "{{admin.password}}"
+    ],
+    "expected_status": 422,
+    "checks": [],
+    "steps": []
+  },
+  {
+    "id": "authentication-me-happy-admin",
+    "type": "happy_path",
+    "description": "Admin with a valid token gets their profile",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "role": "admin",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "authentication-me-happy-manager",
+    "type": "happy_path",
+    "description": "Manager with a valid token gets their profile",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "role": "manager",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 200,
+    "checks": [
+      {
+        "path": "success",
+        "equals": true
+      }
+    ],
+    "steps": []
+  },
+  {
+    "id": "authentication-me-no-token",
+    "type": "authentication",
+    "description": "Request to /api/auth/me without a token returns 401",
+    "method": "GET",
+    "path": "/api/auth/me",
+    "role": "anonymous",
+    "path_params": {},
+    "query_params": {},
+    "body": null,
+    "expected_status": 401,
+    "checks": [],
+    "steps": []
+  }
+]
